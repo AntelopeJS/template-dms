@@ -15,7 +15,7 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "knip": "knip",
-    "test": "pnpm run build",
+    "test": "pnpm run build && node --test 'docker/*.test.mjs'",
     "checks": "antelopejs-checks",
     "size": "antelopejs-check-size",
     "sync": "antelopejs-sync --profile template",
