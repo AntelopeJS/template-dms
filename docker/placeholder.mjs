@@ -32,7 +32,13 @@ const stepFile = process.argv[2];
 
 createServer((request, response) => {
   const step = currentStep(stepFile);
-  const { pathname } = new URL(request.url ?? "/", "http://placeholder");
+  const url = URL.parse(request.url ?? "/", "http://placeholder");
+  if (url === null) {
+    response.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end("Bad request target\n");
+    return;
+  }
+  const { pathname } = url;
   if (pathname === "/api" || pathname.startsWith("/api/")) {
     response.writeHead(503, {
       "Content-Type": "text/plain; charset=utf-8",
