@@ -7,7 +7,7 @@ max_bytes=$((64 * 1024 * 1024))
 max_entries=4000
 
 cd "$root"
-hardlink -q -t app home >/dev/null
+[ ! -d app/.antelope/cache ] || hardlink -q -t app/.antelope/cache >/dev/null
 mkdir -p "$out"
 find app home -mindepth 1 -printf '%y %n %i %s\t%p\n' | awk -F '\t' -v out="$out" -v max_bytes="$max_bytes" -v max_entries="$max_entries" '
   {
