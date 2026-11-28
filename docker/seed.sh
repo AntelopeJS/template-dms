@@ -48,7 +48,7 @@ cd /workspace/app
 serve || echo "seed.sh: the project did not start, so the image seeds only what it installed before that" >&2
 stop
 
-find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name .antelope ! -name antelope-lock -exec rm -rf {} +
+find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name .antelope -exec rm -rf {} +
 [ ! -d .antelope ] || find .antelope -mindepth 1 -maxdepth 1 ! -name cache -exec rm -rf {} +
 rm -rf .antelope/cache/.leases node_modules/.cache
 find "$HOME" -mindepth 1 -maxdepth 1 ! -name .antelopejs ! -name .cache -exec rm -rf {} +
