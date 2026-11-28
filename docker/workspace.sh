@@ -21,7 +21,6 @@ if [ ! -d "$app/.git" ]; then
     echo "$app exists but holds no git work tree; move or delete it to clone $ANTELOPE_CLOUD_REPOSITORY again" >&2
     exit 1
   fi
-  rm -rf "$TMPDIR"/clone.*
   mkdir -p "$progress"
   if [ -e "$progress/clone" ]; then
     echo "workspace.sh: a restart interrupted the clone, so it starts again"
