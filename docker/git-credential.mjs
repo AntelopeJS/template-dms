@@ -38,6 +38,7 @@ async function writeCredential(url, token) {
   const response = await fetch(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(10_000),
   });
   const body = response.status === 200 ? await response.json() : undefined;
   if (!isCloudCredential(body)) {
