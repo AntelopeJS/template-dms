@@ -11,6 +11,11 @@ export default defineConfig({
     API_PUBLIC_BASE_URL: "modules.api.config.publicBaseUrl",
     DMS_HTML_RENDER_SECRET: "modules.dms.config.htmlRender.serviceSecret",
     FILE_STORAGE_PATH: "modules.file-storage-local.config.storagePath",
+    ANTELOPE_CLOUD_SECRET_KEY: "modules.dms-antelope-cloud.config.secretKey",
+    ANTELOPE_CLOUD_API_URL: "modules.dms-antelope-cloud.config.apiUrl",
+    ANTELOPE_CLOUD_TOKEN: "modules.dms-antelope-cloud.config.managed.token",
+    ANTELOPE_CLOUD_PROJECT_ID:
+      "modules.dms-antelope-cloud.config.managed.projectId",
   },
   environments: {
     production: {
@@ -59,6 +64,16 @@ export default defineConfig({
       },
       config: {
         backendUrl: "${@api.API_LOCAL_BASE_URL}",
+      },
+    },
+    "dms-antelope-cloud": {
+      source: {
+        type: "package",
+        package: "@antelopejs/dms-antelope-cloud",
+        version: ">=0.1.0 <0.2.0",
+      },
+      config: {
+        repositoryPath: __dirname,
       },
     },
 
