@@ -17,17 +17,18 @@ done
 group=
 stop() {
   if [ -n "$group" ]; then
-    kill -TERM -- "-$group" 2>/dev/null || true
-    while kill -0 -- "-$group" 2>/dev/null; do sleep 1; done
+    kill -TERM "-$group" 2>/dev/null || true
+    while kill -0 "-$group" 2>/dev/null; do sleep 1; done
     group=
   fi
   mongod --dbpath "$TMPDIR/db" --shutdown >/dev/null 2>&1 || true
 }
 trap stop EXIT
 trap 'exit 1' INT TERM
-mongod --quiet --bind_ip 127.0.0.1 --dbpath "$TMPDIR/db" --fork --logpath "$TMPDIR/mongod.log" >/dev/null
 
 serve() {
+  mongod --quiet --bind_ip 127.0.0.1 --dbpath "$TMPDIR/db" --fork --logpath "$TMPDIR/mongod.log" >/dev/null \
+    || echo "seed.sh: mongod did not start, so the project starts without a database" >&2
   MONGODB_URL=mongodb://127.0.0.1:27017 setsid sh /opt/dms/start.sh >"$TMPDIR/start.log" 2>&1 &
   group=$!
   deadline=$(($(date +%s) + 900))
@@ -46,8 +47,11 @@ stop
 
 find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name .antelope ! -name antelope-lock -exec rm -rf {} +
 [ ! -d .antelope ] || find .antelope -mindepth 1 -maxdepth 1 ! -name cache -exec rm -rf {} +
-rm -rf .antelope/cache/.leases
+rm -rf .antelope/cache/.leases node_modules/.cache
 find "$HOME" -mindepth 1 -maxdepth 1 ! -name .antelopejs ! -name .cache -exec rm -rf {} +
 find "$XDG_CACHE_HOME" -mindepth 1 -maxdepth 1 ! -name node -exec rm -rf {} +
-rm -f "$HOME"/.antelopejs/dms-frontend/*/.session-secret "$HOME"/.antelopejs/dms-frontend/*/.manifest-cache.json
-rm -rf "$TMPDIR"
+rm -f "$HOME"/.antelopejs/dms-frontend/*/.session-secret \
+  "$HOME"/.antelopejs/dms-frontend/*/.manifest-cache.json \
+  "$HOME"/.antelopejs/dms-frontend/*/generated-server-options.json
+rm -rf "$TMPDIR" "$npm_config_store_dir"
+sh /opt/dms/seed-pack.sh /workspace /seed
