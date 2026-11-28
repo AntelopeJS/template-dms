@@ -12,6 +12,11 @@ export default defineConfig({
     DMS_HTML_RENDER_SECRET: "modules.dms.config.htmlRender.serviceSecret",
     FILE_STORAGE_PATH: "modules.file-storage-local.config.storagePath",
   },
+  environments: {
+    production: {
+      modules: { "auth-jwt": { config: { secret: "" } } },
+    },
+  },
   modules: {
     "template-dms": {
       source: {
