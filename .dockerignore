@@ -2,3 +2,4 @@ node_modules
 .antelope
 .dms-frontend
 .git
+.env

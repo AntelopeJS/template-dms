@@ -25,9 +25,11 @@ RUN corepack enable \
   && mkdir -p /app/node_modules /app/.antelope \
   && chown -R node:node /app /home/node
 USER node
-RUN corepack prepare pnpm@10.33.0 --activate
+RUN corepack prepare pnpm@10.34.9 --activate
 USER root
 ENV HOME=/home/node
 WORKDIR /app
-ENTRYPOINT ["sh", "docker/entrypoint.sh"]
-CMD ["sh", "docker/start.sh"]
+COPY docker/ /opt/dms/
+RUN git config --system credential.https://github.com.helper '!node /opt/dms/git-credential.mjs'
+ENTRYPOINT ["sh", "/opt/dms/entrypoint.sh"]
+CMD ["sh", "/opt/dms/start.sh"]

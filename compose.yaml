@@ -2,7 +2,9 @@ name: dms
 
 services:
   dms:
-    build: .
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
     init: true
     ports:
       - "127.0.0.1:3001:3001"

@@ -92,10 +92,10 @@ The first start in development also writes `.mcp.json` and `.codex/config.toml`,
 
 ### Run without Docker
 
-You need git, Node.js 24, pnpm 10.33.0, and a MongoDB server. The DMS keeps its own data in that MongoDB.
+You need git, Node.js 24, pnpm 10.34.9, and a MongoDB server. The DMS keeps its own data in that MongoDB.
 
 - Node.js 24 is the version in `.nvmrc`.
-- pnpm 10.33.0 is the version that `packageManager` in `package.json` pins. Node.js 24 includes corepack, and `corepack enable` makes the `pnpm` command use that version.
+- pnpm 10.34.9 is the version that `packageManager` in `package.json` pins. Node.js 24 includes corepack, and `corepack enable` makes the `pnpm` command use that version.
 
 Create the project and install its packages. The template's init skips the install:
 

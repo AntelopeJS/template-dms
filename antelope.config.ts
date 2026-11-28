@@ -4,6 +4,13 @@ export default defineConfig({
   name: "template-dms",
   envOverrides: {
     MONGODB_URL: "modules.mongodb.config.url",
+    JWT_SECRET: "modules.dms.config.auth.jwtSecret",
+    AUTH_JWT_SECRET: "modules.auth-jwt.config.secret",
+    DMS_BOOTSTRAP_SECRET: "modules.dms.config.frontend.bootstrapSecret",
+    DMS_CLIENT_BASE_URL: "modules.dms.config.clientBaseUrl",
+    API_PUBLIC_BASE_URL: "modules.api.config.publicBaseUrl",
+    DMS_HTML_RENDER_SECRET: "modules.dms.config.htmlRender.serviceSecret",
+    FILE_STORAGE_PATH: "modules.file-storage-local.config.storagePath",
   },
   modules: {
     "template-dms": {
