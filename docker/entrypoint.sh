@@ -1,6 +1,11 @@
 #!/usr/bin/env sh
 set -eu
 
+if [ -n "${DMS_CLIENT_BASE_URL:-}" ]; then
+  __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=$(node -p 'new URL(process.env.DMS_CLIENT_BASE_URL).hostname')
+  export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+fi
+
 [ -z "${ANTELOPE_CLOUD_REPOSITORY:-}" ] || exec sh /opt/dms/workspace.sh "$@"
 
 node_writes_app() {

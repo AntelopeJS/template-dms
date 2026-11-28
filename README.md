@@ -46,6 +46,8 @@ docker compose run --rm --no-deps -v ./.antelope/file-storage:/old:ro dms sh -c 
 
 You can then delete the project's `.antelope/file-storage` folder.
 
+The image holds its own copy of `dev.Dockerfile` and the scripts under `docker/`. After you edit them, run `docker compose up --build` to use the new version.
+
 ## First run
 
 There are no default credentials. When no administrator exists, the backend prints the address of the setup wizard at start. With Docker, it is in the `dms` log. Without Docker, it is in the `pnpm dev` terminal:
@@ -127,6 +129,21 @@ pnpm frontend:dev
 ```
 
 When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `pnpm dev` terminal and create the administrator account. See [First run](#first-run). Press `Ctrl` `C` in each terminal to stop. Your data stays in MongoDB.
+
+</details>
+
+<details>
+<summary><b>Run in production</b></summary>
+
+### Run in production
+
+In production, the backend refuses to start until you set these secrets, each to a long random value:
+
+- `JWT_SECRET` signs the dashboard's session tokens.
+- `AUTH_JWT_SECRET` signs the tokens of the `auth-jwt` module.
+- `DMS_HTML_RENDER_SECRET` signs the backend's calls to the dashboard's HTML renderer. The dashboard needs the same value.
+
+It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
 
 </details>
 
