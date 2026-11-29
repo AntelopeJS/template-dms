@@ -18,10 +18,9 @@ while [ -n "$parent" ] && kill -0 "$parent" 2>/dev/null; do sleep 1; done
 
 pids=$(marked)
 [ -z "$pids" ] || kill -TERM $pids 2>/dev/null
-waited=0
-while [ -n "$pids" ] && [ "$waited" -lt 30 ]; do
+deadline=$(($(date +%s) + 30))
+while [ -n "$pids" ] && [ "$(date +%s)" -lt "$deadline" ]; do
   sleep 1
-  waited=$((waited + 1))
   pids=$(marked)
 done
 [ -z "$pids" ] || kill -KILL $pids 2>/dev/null
