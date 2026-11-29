@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
+[ -n "${DMS_SEED_RUN:-}" ] || exec env DMS_SEED_RUN="$(cat /proc/sys/kernel/random/uuid)" sh "$0"
+
 . /opt/dms/env.sh
 mkdir -p "$HOME" "$TMPDIR/db" "$npm_config_store_dir"
 
@@ -8,12 +10,14 @@ answers() {
   node -e 'const s = require("node:net").connect(process.argv[1], "127.0.0.1", () => process.exit(0)); s.on("error", () => process.exit(1))' "$1"
 }
 
-run=$(node -p 'require("node:crypto").randomUUID()')
-setsid sh /opt/dms/seed-watch.sh "$$" "$run" </dev/null >/dev/null 2>&1 &
+dashboard_answers() {
+  node -e 'const port = [...require("node:fs").readFileSync(process.argv[1], "utf8").matchAll(/Local:\s+http:\/\/\S+?:(\d+)\//g)].at(-1)?.[1]; if (!port) process.exit(1); fetch(`http://127.0.0.1:${port}/@vite/client`).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))' "$TMPDIR/start.log"
+}
+
+env -u DMS_SEED_RUN setsid sh /opt/dms/seed-watch.sh "$DMS_SEED_RUN" "$$" "$(cut -d ' ' -f 22 /proc/$$/stat)" "$PPID" </dev/null >/dev/null 2>&1 &
 watch=$!
 stop() {
-  kill -TERM "$watch" 2>/dev/null || true
-  wait "$watch" || true
+  env -u DMS_SEED_RUN sh /opt/dms/seed-reap.sh "$DMS_SEED_RUN" "$$"
 }
 trap stop EXIT
 trap 'exit 1' INT TERM
@@ -22,25 +26,34 @@ serve() {
   set -- $(node -e 'const net = require("node:net"); Promise.all([0, 0].map(() => new Promise((listening) => { const server = net.createServer().listen(0, "127.0.0.1", () => listening(server)); }))).then((servers) => { console.log(servers.map((server) => server.address().port).join(" ")); servers.forEach((server) => server.close()); })')
   db=$1
   dashboard=$2
-  DMS_SEED_RUN=$run mongod --quiet --bind_ip 127.0.0.1 --port "$db" --dbpath "$TMPDIR/db" >"$TMPDIR/mongod.log" 2>&1 &
+  deadline=$(($(date +%s) + 300))
+  mongod --quiet --bind_ip 127.0.0.1 --port "$db" --dbpath "$TMPDIR/db" >"$TMPDIR/mongod.log" 2>&1 &
   mongod=$!
   until answers "$db"; do
-    if ! kill -0 "$mongod" 2>/dev/null; then
+    if ! kill -0 "$mongod" 2>/dev/null || [ "$(date +%s)" -gt "$deadline" ]; then
       echo "seed.sh: mongod did not start, so the project starts without a database" >&2
       break
     fi
     sleep 1
   done
-  DMS_SEED_RUN=$run ANTELOPE_CLOUD_SECRET_KEY=$(node -p 'require("node:crypto").randomBytes(32).toString("hex")') \
+  ANTELOPE_CLOUD_SECRET_KEY=$(node -p 'require("node:crypto").randomBytes(32).toString("hex")') \
     MONGODB_URL="mongodb://127.0.0.1:$db" PORT=$dashboard sh /opt/dms/start.sh >"$TMPDIR/start.log" 2>&1 &
   project=$!
-  deadline=$(($(date +%s) + 900))
-  until node -e 'fetch(`http://127.0.0.1:${process.argv[1]}/@vite/client`).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))' "$dashboard"; do
+  until dashboard_answers; do
     if ! kill -0 "$project" 2>/dev/null || [ "$(date +%s)" -gt "$deadline" ]; then
       cat "$TMPDIR/start.log" >&2
       return 1
     fi
     sleep 1
+  done
+  deadline=$(($(date +%s) + 30))
+  until ls "$HOME"/.antelopejs/dms-frontend/*/node_modules/.vite/deps/_metadata.json \
+    "$HOME"/.antelopejs/dms-frontend/*/dist/server/email-renderer.js >/dev/null 2>&1; do
+    if [ "$(date +%s)" -gt "$deadline" ]; then
+      echo "seed.sh: the dashboard did not finish its Vite cache and email bundle within 30 s, so the seed packs what it has" >&2
+      break
+    fi
+    sleep 0.2
   done
 }
 
@@ -58,3 +71,5 @@ rm -f "$HOME"/.antelopejs/dms-frontend/*/.session-secret \
   "$HOME"/.antelopejs/dms-frontend/*/generated-server-options.json
 rm -rf "$TMPDIR" "$npm_config_store_dir"
 sh /opt/dms/seed-pack.sh /workspace /seed
+kill -TERM "$watch" 2>/dev/null || true
+wait "$watch" || true
