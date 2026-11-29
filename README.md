@@ -83,7 +83,7 @@ You set it up in the dashboard. After you create the administrator account, the 
 
 To skip that step in Docker, put `CLAUDE_CODE_OAUTH_TOKEN=<the output of claude setup-token>` in a `.env` file next to `compose.yaml`.
 
-The first start in development also writes `.mcp.json` and `.codex/config.toml`, so Claude Code and Codex sessions you open in the project reach the same DMS tools. Commit both files. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
+The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
 
 <a href="https://github.com/AntelopeJS/dms"><img data-illustration src="./.github/readme/star-strip.svg" width="100%" alt="A star helps other developers find AntelopeJS DMS."></a>
 
@@ -129,6 +129,30 @@ pnpm frontend:dev
 ```
 
 When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `pnpm dev` terminal and create the administrator account. See [First run](#first-run). Press `Ctrl` `C` in each terminal to stop. Your data stays in MongoDB.
+
+</details>
+
+<details>
+<summary><b>Module locks</b></summary>
+
+### Module locks
+
+`antelope-lock/` holds the lockfile each AntelopeJS module in `antelope.config.ts` installed its dependencies from. Every start replays them, so every machine installs the same versions. Commit it with `antelope.config.ts`. `ajs project modules update` resolves the modules again and rewrites it.
+
+</details>
+
+<details>
+<summary><b>Run on AntelopeJS Cloud</b></summary>
+
+### Run on AntelopeJS Cloud
+
+AntelopeJS Cloud runs `dev.Dockerfile` as a development environment and sets these variables:
+
+- `ANTELOPE_CLOUD_REPOSITORY`, the GitHub repository as `owner/name`. When it is set, the image clones it into `/workspace/app` and runs the DMS there.
+- `ANTELOPE_CLOUD_SECRET_KEY`, the Cloud module's `secretKey`, at least 32 characters. Without it the module stays off and the dashboard shows no Cloud page.
+- `ANTELOPE_CLOUD_API_URL`, the Cloud API's origin.
+- `ANTELOPE_CLOUD_TOKEN` and `ANTELOPE_CLOUD_PROJECT_ID`, the environment's token and its project. Set both or neither.
+- `ANTELOPE_CLOUD_ENVIRONMENT_ID`, the environment. With the API URL, the token and the project, it lets `git push` ask Cloud for a GitHub credential.
 
 </details>
 
