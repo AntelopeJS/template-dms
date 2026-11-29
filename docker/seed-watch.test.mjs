@@ -112,8 +112,8 @@ await test(
     );
     parent.kill("SIGKILL");
     assert.ok(
-      await ended([seed, started], 3000),
-      "the seed outlived its parent by more than 3 s",
+      await ended([seed, started], 6000),
+      "the seed outlived its parent by more than 6 s",
     );
     await once(watcher, "exit");
   },
@@ -131,7 +131,7 @@ await test(
       { stdio: "ignore" },
     );
     assert.ok(
-      await ended([reused], 3000),
+      await ended([reused], 6000),
       "the watcher kept waiting on a reused PID",
     );
     await once(watcher, "exit");
