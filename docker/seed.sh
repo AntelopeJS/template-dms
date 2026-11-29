@@ -46,6 +46,15 @@ serve() {
     fi
     sleep 1
   done
+  deadline=$(($(date +%s) + 30))
+  until ls "$HOME"/.antelopejs/dms-frontend/*/node_modules/.vite/deps/_metadata.json \
+    "$HOME"/.antelopejs/dms-frontend/*/dist/server/email-renderer.js >/dev/null 2>&1; do
+    if [ "$(date +%s)" -gt "$deadline" ]; then
+      echo "seed.sh: the dashboard did not finish its Vite cache and email bundle within 30 s, so the seed packs what it has" >&2
+      break
+    fi
+    sleep 0.2
+  done
 }
 
 cd /workspace/app
