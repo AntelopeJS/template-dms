@@ -62,5 +62,5 @@ rm -f "$HOME"/.antelopejs/dms-frontend/*/.session-secret \
   "$HOME"/.antelopejs/dms-frontend/*/generated-server-options.json
 rm -rf "$TMPDIR" "$npm_config_store_dir"
 sh /opt/dms/seed-pack.sh /workspace /seed
-kill -TERM "$watch"
+kill -TERM "$watch" 2>/dev/null || true
 wait "$watch" || true
