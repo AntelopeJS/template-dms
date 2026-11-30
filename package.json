@@ -33,7 +33,7 @@
     "@openai/codex": "0.172.0"
   },
   "devDependencies": {
-    "@antelopejs/core": "~1.24.9",
+    "@antelopejs/core": "~1.25.0",
     "@antelopejs/dms-frontend": ">=0.11.16 <0.12.0",
     "@antelopejs/tooling-configs": ">=0.10.15 <0.11.0",
     "@types/node": "^24.19.4",
