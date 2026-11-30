@@ -14,7 +14,7 @@ services:
     environment:
       HOST: 0.0.0.0
       npm_config_store_dir: /home/node/.pnpm-store
-      MONGODB_URL: mongodb://mongo:27017
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/dms
       CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
     volumes:
       - .:/app
@@ -22,17 +22,19 @@ services:
       - antelope:/app/.antelope
       - home:/home/node
     depends_on:
-      mongo:
+      postgres:
         condition: service_healthy
 
-  mongo:
-    image: mongo:9
+  postgres:
+    image: postgres:18
     attach: false
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dms
     volumes:
-      - mongo:/data/db
+      - postgres:/var/lib/postgresql
     healthcheck:
-      test:
-        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "dms"]
       interval: 2s
       retries: 30
 
@@ -40,4 +42,4 @@ volumes:
   node_modules:
   antelope:
   home:
-  mongo:
+  postgres:

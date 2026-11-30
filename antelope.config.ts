@@ -3,7 +3,7 @@ import { defineConfig } from "@antelopejs/interface-core/config";
 export default defineConfig({
   name: "template-dms",
   envOverrides: {
-    MONGODB_URL: "modules.mongodb.config.url",
+    DATABASE_URL: "modules.postgres.config.url",
     JWT_SECRET: "modules.dms.config.auth.jwtSecret",
     AUTH_JWT_SECRET: "modules.auth-jwt.config.secret",
     DMS_BOOTSTRAP_SECRET: "modules.dms.config.frontend.bootstrapSecret",
@@ -70,22 +70,21 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-antelope-cloud",
-        version: ">=0.1.0 <0.2.0",
+        version: ">=0.1.2 <0.2.0",
       },
       config: {
         repositoryPath: __dirname,
       },
     },
 
-    mongodb: {
+    postgres: {
       source: {
         type: "package",
-        package: "@antelopejs/mongodb",
-        version: "~1.8.15",
+        package: "@antelopejs/postgres",
+        version: ">=0.4.6 <0.5.0",
       },
       config: {
-        url: "mongodb://localhost:27017",
-        database: "dms",
+        url: "postgres://postgres:postgres@localhost:5432/dms",
       },
     },
     "auth-jwt": {
