@@ -34,7 +34,7 @@ RUN git config --system credential.https://github.com.helper '!node /opt/dms/git
 ENTRYPOINT ["sh", "/opt/dms/entrypoint.sh"]
 CMD ["sh", "/opt/dms/start.sh"]
 
-FROM mongo:7.0 AS seed
+FROM mongo:9.0 AS seed
 COPY --from=local /usr/local/ /usr/local/
 COPY --from=local /opt/ /opt/
 COPY --from=local --chown=1000:1000 /home/node/.cache/node/ /workspace/home/.cache/node/
