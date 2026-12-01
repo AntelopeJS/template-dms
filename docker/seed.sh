@@ -4,7 +4,7 @@ set -eu
 [ -n "${DMS_SEED_RUN:-}" ] || exec env DMS_SEED_RUN="$(cat /proc/sys/kernel/random/uuid)" sh "$0"
 
 . /opt/dms/env.sh
-mkdir -p "$HOME" "$TMPDIR/db" "$npm_config_store_dir"
+mkdir -p "$HOME" "$TMPDIR" "$npm_config_store_dir"
 
 answers() {
   node -e 'const s = require("node:net").connect(process.argv[1], "127.0.0.1", () => process.exit(0)); s.on("error", () => process.exit(1))' "$1"
@@ -27,17 +27,18 @@ serve() {
   db=$1
   dashboard=$2
   deadline=$(($(date +%s) + 300))
-  mongod --quiet --bind_ip 127.0.0.1 --port "$db" --dbpath "$TMPDIR/db" >"$TMPDIR/mongod.log" 2>&1 &
-  mongod=$!
+  initdb --pgdata "$TMPDIR/db" --username postgres --auth trust >"$TMPDIR/postgres.log" 2>&1
+  postgres -D "$TMPDIR/db" -h 127.0.0.1 -p "$db" -k "$TMPDIR" >>"$TMPDIR/postgres.log" 2>&1 &
+  postgres=$!
   until answers "$db"; do
-    if ! kill -0 "$mongod" 2>/dev/null || [ "$(date +%s)" -gt "$deadline" ]; then
-      echo "seed.sh: mongod did not start, so the project starts without a database" >&2
+    if ! kill -0 "$postgres" 2>/dev/null || [ "$(date +%s)" -gt "$deadline" ]; then
+      echo "seed.sh: postgres did not start, so the project starts without a database" >&2
       break
     fi
     sleep 1
   done
   ANTELOPE_CLOUD_SECRET_KEY=$(node -p 'require("node:crypto").randomBytes(32).toString("hex")') \
-    MONGODB_URL="mongodb://127.0.0.1:$db" PORT=$dashboard sh /opt/dms/start.sh >"$TMPDIR/start.log" 2>&1 &
+    DATABASE_URL="postgres://postgres@127.0.0.1:$db/postgres" PORT=$dashboard sh /opt/dms/start.sh >"$TMPDIR/start.log" 2>&1 &
   project=$!
   until dashboard_answers; do
     if ! kill -0 "$project" 2>/dev/null || [ "$(date +%s)" -gt "$deadline" ]; then

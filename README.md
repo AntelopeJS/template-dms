@@ -26,7 +26,7 @@ cd my-project
 docker compose up
 ```
 
-When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `dms` log and create the administrator account. See [First run](#first-run). The DMS keeps its own data in the MongoDB that `compose.yaml` starts. The project's `.antelope` folder, uploaded files included, lives in a named Docker volume.
+When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `dms` log and create the administrator account. See [First run](#first-run). The DMS keeps its own data in the PostgreSQL that `compose.yaml` starts. The project's `.antelope` folder, uploaded files included, lives in a named Docker volume.
 
 On Linux, the container runs as the user who owns the project folder, whatever its user id, with Docker Engine, rootless Docker and Docker Desktop alike. The files it writes into the project, such as `dist`, `antelope-lock`, `.mcp.json`, `.codex` and the pages the Builder writes under `src`, belong to you.
 
@@ -94,7 +94,7 @@ The template ships `.mcp.json` and `.codex/config.toml`, the files the first sta
 
 ### Run without Docker
 
-You need git, Node.js 24, pnpm 10.34.9, and a MongoDB server. The DMS keeps its own data in that MongoDB.
+You need git, Node.js 24, pnpm 10.34.9, and a PostgreSQL 16 or later server. The DMS keeps its own data in that PostgreSQL.
 
 - Node.js 24 is the version in `.nvmrc`.
 - pnpm 10.34.9 is the version that `packageManager` in `package.json` pins. Node.js 24 includes corepack, and `corepack enable` makes the `pnpm` command use that version.
@@ -108,13 +108,13 @@ cd my-project
 pnpm install
 ```
 
-If you have no MongoDB on `localhost:27017`, start one. This is the only container you need:
+If you have no PostgreSQL on `localhost:5432` with the user `postgres`, password `postgres` and a `dms` database, start one. This is the only container you need:
 
 ```bash
-docker run -d --name dms-mongo -p 127.0.0.1:27017:27017 -v dms-mongo:/data/db mongo:8
+docker run -d --name dms-postgres -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=dms -v dms-postgres:/var/lib/postgresql postgres:18
 ```
 
-If your MongoDB listens elsewhere, set `MONGODB_URL` when you start the backend, for example `MONGODB_URL=mongodb://localhost:27018 pnpm dev`.
+If your PostgreSQL listens elsewhere, set `DATABASE_URL` when you start the backend, for example `DATABASE_URL=postgres://me:secret@localhost:5433/dms pnpm dev`.
 
 Run the backend and the dashboard in two terminals. In the first terminal, start the backend:
 
@@ -128,7 +128,7 @@ Wait until the log prints `Constructed modules`. In the second terminal, start t
 pnpm frontend:dev
 ```
 
-When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `pnpm dev` terminal and create the administrator account. See [First run](#first-run). Press `Ctrl` `C` in each terminal to stop. Your data stays in MongoDB.
+When the log prints `Local: http://localhost:3001/`, open the onboarding address from the `pnpm dev` terminal and create the administrator account. See [First run](#first-run). Press `Ctrl` `C` in each terminal to stop. Your data stays in PostgreSQL.
 
 </details>
 
