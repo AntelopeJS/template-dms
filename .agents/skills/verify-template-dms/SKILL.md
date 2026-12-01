@@ -38,7 +38,7 @@ Scope: lint and format take the files you changed. Typecheck, build and knip run
 
 ## Services
 
-None. No local check needs MongoDB or another service. `compose.yaml` starts MongoDB only for the running app.
+None. No local check needs PostgreSQL or another service. `compose.yaml` starts PostgreSQL only for the running app.
 
 ## Left to CI
 
