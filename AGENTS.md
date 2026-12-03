@@ -22,3 +22,7 @@ No tool checks these:
 - A finding only an evasion or a patched internal can trigger goes under Attention and never blocks.
 
 <!-- antelopejs-guardrails:end -->
+
+## Frontend layer
+
+`frontend-vue/` holds the project's own Vue: components, pages and plugins. `pnpm run lint:design` checks it against the DMS design system, and `pnpm run lint` runs it too. A raw HTML control, a hard colour or a size off the type, radius or shadow scale fails, and each message names the atom or token to use instead. Run it after you write or change a file there, and fix every finding.
