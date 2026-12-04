@@ -25,4 +25,8 @@ No tool checks these:
 
 ## Frontend layer
 
-`frontend-vue/` holds the project's own Vue: components, pages and plugins. `pnpm run lint:design` checks it against the DMS design system, and `pnpm run lint` runs it too. A raw HTML control, a hard colour or a size off the type, radius or shadow scale fails, and each message names the atom or token to use instead. Run it after you write or change a file there, and fix every finding.
+`frontend-vue/` holds the project's own Vue: components, pages, and plugins. `pnpm run lint:design` checks it against the DMS design system. `pnpm run lint` runs `lint:design` too.
+
+The check fails on a raw HTML control, a hard-coded colour, or a size off the type, radius, or shadow scale. Each message names the atom or token to use instead. After you write or change a file in `frontend-vue/`, run `pnpm run lint:design` and fix every finding.
+
+To change a colour, font, radius, spacing, or shadow, edit `design/` or call the `design_*` tools (`design_get`, `design_update`). Never change one through a class, `app.config.ts`, or a stylesheet.
