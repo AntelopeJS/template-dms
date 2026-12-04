@@ -75,6 +75,12 @@ Pages start as a mockup. Describe what you need to the assistant, or choose **St
 
 When the mockup is right, press **Build it**. The assistant writes the pages as TypeScript in this repository, which you can edit and commit.
 
+## Design system
+
+`design/` holds the project's design system: the brand name and logos, the palette of each color role, the fonts, the brand vision and the design tokens. It lies over the DMS design system and holds only what differs from it, so the template's `design/theme.json` is empty and the dashboard shows the DMS defaults.
+
+Ask the assistant for your colors, logo or fonts. It changes `design/` through the DMS design tools, and the dashboard follows. Commit `design/` with your pages. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes the files.
+
 ## AI assistant
 
 The assistant in the dashboard runs a coding agent in this project's folder, Claude Code or Codex, on your own subscription. Open the chat with the sparkle icon in the header, or press `Ctrl` `Shift` `K`. Its settings are under **Modules** > **Assistant**.
