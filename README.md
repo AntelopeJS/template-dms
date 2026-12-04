@@ -169,6 +169,16 @@ In production, the backend refuses to start until you set these secrets, each to
 
 It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
 
+#### Email
+
+In development, the `nodemailer` module sends through a temporary [Ethereal](https://ethereal.email) account and logs a preview URL for each message. In production, it sends through your SMTP server, on port 587 with STARTTLS, configured by these variables:
+
+- `SMTP_HOST`, the SMTP server's host name.
+- `SMTP_USER` and `SMTP_PASSWORD`, its credentials. Set both, or neither for a server that takes mail without authentication.
+- `SMTP_FROM`, the sender of messages that name none, such as `DMS <noreply@example.com>`.
+
+Without `SMTP_HOST`, the backend starts with one warning, `[Email] SMTP_HOST is not set`, creates no Ethereal account and sends no email: every send fails. Leave `SMTP_HOST` unset rather than empty, which the `nodemailer` module refuses at start. For another port, change `port` in the `production` environment of `antelope.config.ts`.
+
 </details>
 
 ## Documentation

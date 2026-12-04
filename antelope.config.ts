@@ -1,5 +1,8 @@
 import { defineConfig } from "@antelopejs/interface-core/config";
 
+const UNDELIVERABLE_SMTP_HOST = "no-smtp-host-set.invalid";
+const SMTP_SUBMISSION_PORT = 587;
+
 export default defineConfig({
   name: "template-dms",
   envOverrides: {
@@ -19,7 +22,26 @@ export default defineConfig({
   },
   environments: {
     production: {
-      modules: { "auth-jwt": { config: { secret: "" } } },
+      envOverrides: {
+        SMTP_HOST: [
+          "modules.nodemailer.config.host",
+          "modules.template-dms.config.smtpHost",
+        ],
+        SMTP_USER: "modules.nodemailer.config.auth.user",
+        SMTP_PASSWORD: "modules.nodemailer.config.auth.pass",
+        SMTP_FROM: "modules.nodemailer.config.defaults.from",
+      },
+      modules: {
+        "auth-jwt": { config: { secret: "" } },
+        "template-dms": { config: { smtpHost: "" } },
+        nodemailer: {
+          config: {
+            ethereal: false,
+            host: UNDELIVERABLE_SMTP_HOST,
+            port: SMTP_SUBMISSION_PORT,
+          },
+        },
+      },
     },
   },
   modules: {
