@@ -77,9 +77,9 @@ When the mockup is right, press **Build it**. The assistant writes the pages as 
 
 ## Design system
 
-`design/` holds the project's design system: the brand name and logos, the palette of each color role, the fonts, the brand vision and the design tokens. It lies over the DMS design system and holds only what differs from it, so the template's `design/theme.json` is empty and the dashboard shows the DMS defaults.
+`design/` holds the project's design system: the brand name and logos, the palette of each color role, the fonts, the brand vision, and the design tokens. Its values override the DMS design system, so it holds only the values that differ. The template's `design/theme.json` is empty, so the dashboard shows the DMS defaults.
 
-Ask the assistant for your colors, logo or fonts. It changes `design/` through the DMS design tools, and the dashboard follows. Commit `design/` with your pages. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes the files.
+Ask the assistant for your colors, logo, or fonts. It changes `design/` through the DMS design tools, and the dashboard uses the new values. Commit `design/` with your pages. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes the files.
 
 ## AI assistant
 

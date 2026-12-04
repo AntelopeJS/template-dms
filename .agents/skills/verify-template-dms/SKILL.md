@@ -31,7 +31,7 @@ Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`). The re
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | `compose.yaml` | `docker compose config -q`. It checks the file parses and resolves. No CI job builds the image or starts the stack. |
 | `dev.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, and `pnpm run typecheck` for `docker/git-credential.mjs`. No CI job builds or runs the images: say so in your pull request. |
-| A file under `design/` | The "Any file" row. No local command or CI job compiles the design system: the `dms` package reads `design/` when the dashboard starts. Say so in your pull request. |
+| A file under `design/` | The "Any file" row. No local command or CI job compiles the design system. The `dms` package reads `design/` when the dashboard starts. Say so in your pull request. |
 | `README.md` | The "Any file" row. CI checks the docs (`docs-files` in `ci.yml`). |
 | A file `antelopejs-sync --profile template` writes (`.github/workflows/ci.yml`, `oxlint.config.ts`, `oxfmt.config.ts`, `.gitattributes`, `guardrails.suppressions.json`, the AGENTS.md Guardrails block, the entries it owns in `package.json`) | Nothing by hand: the next sync reverts it. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. The repo stays on the template profile, so a project made from it gets no org hooks or internal skills: never switch it to the full profile. |
 
