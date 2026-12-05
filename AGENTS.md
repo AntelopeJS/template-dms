@@ -22,3 +22,13 @@ No tool checks these:
 - A finding only an evasion or a patched internal can trigger goes under Attention and never blocks.
 
 <!-- antelopejs-guardrails:end -->
+
+## Frontend layer
+
+`frontend-vue/` holds the project's own Vue: components, pages, and plugins. `pnpm run lint:design` checks it against the DMS design system. `pnpm run lint` runs `lint:design` and `lint:suppressions` too.
+
+The check fails on a raw HTML control, a hard-coded colour, a CSS variable the design does not name, or a size off the type, spacing, radius, or shadow scale. Each message names the atom or token to use instead. After you write or change a file in `frontend-vue/`, run `pnpm run lint:design` and fix every finding.
+
+To change a colour, font, radius, spacing, or shadow, edit `design/` or call the `design_*` tools (`design_get`, `design_update`). Never change one through a class, `app.config.ts`, or a stylesheet.
+
+A design-lint finding is fixed, never recorded: no `eslint-suppressions.json` exists in this repository, and `pnpm run lint:suppressions` (`dms-no-suppressions`) fails when one does. Never run `eslint --suppress-all` or `--prune-suppressions`, and never add an `eslint-disable` for a `dms/*` rule.
