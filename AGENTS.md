@@ -25,5 +25,5 @@ No tool checks these:
 
 ## DMS skills
 
-- The skills of the project's AntelopeJS packages sync on `pnpm install` (the `postinstall` script runs `agent-skills sync`) into `.claude/skills` and `.agents/skills`. In a project created before this, run `/antelopejs:sync-skills` once.
+- The skills of the project's AntelopeJS packages sync on `pnpm install` (the `postinstall` script runs `agent-skills sync`) into `.claude/skills` and `.agents/skills`. `pnpm dev` syncs again once the modules are installed, which adds the skills of the other modules (from `.antelope/cache`). In a project created before this, run `/antelopejs:sync-skills` once.
 - Start with the `dms` skill, and follow `dms-best-practices` for every page.

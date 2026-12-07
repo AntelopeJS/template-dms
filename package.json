@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "rimraf dist && tsc",
-    "dev": "ajs project run -w",
+    "dev": "ajs project modules install && agent-skills sync && ajs project run -w",
     "frontend:dev": "ajs dms dev",
     "suppressions": "antelopejs-suppressions",
     "suppressions:update": "antelopejs-suppressions --update",
@@ -36,6 +36,7 @@
   "devDependencies": {
     "@antelopejs/agent-skills": "0.11.3-next.142.gc98089b",
     "@antelopejs/core": "~1.25.0",
+    "@antelopejs/dms": ">=0.25.0 <0.26.0",
     "@antelopejs/dms-frontend": ">=0.11.16 <0.12.0",
     "@antelopejs/tooling-configs": ">=0.10.15 <0.11.0",
     "@types/node": "^24.19.4",

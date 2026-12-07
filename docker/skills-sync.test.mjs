@@ -20,6 +20,15 @@ await test("pnpm install syncs the package skills, so a project with a dropped p
   const pkg = await readRoot("package.json");
   assert.match(pkg, /"postinstall":\s*"agent-skills sync"/);
   assert.match(pkg, /"@antelopejs\/agent-skills":\s*"/);
+  assert.match(pkg, /"@antelopejs\/dms":\s*"/);
+});
+
+await test("pnpm dev syncs after the modules install, so the cached modules' skills stay unlinked without it", async () => {
+  const pkg = await readRoot("package.json");
+  assert.match(
+    pkg,
+    /"dev":\s*"ajs project modules install && agent-skills sync && ajs project run -w"/,
+  );
 });
 
 await test("Claude Code offers the AntelopeJS marketplace plugin, so a project with its settings dropped loses the plugin skills", async () => {
