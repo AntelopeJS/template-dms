@@ -152,7 +152,9 @@ When the log prints `Local: http://localhost:3001/`, open the onboarding address
 
 ### Run on AntelopeJS Cloud
 
-AntelopeJS Cloud runs `dev.Dockerfile` as a development environment and sets these variables:
+AntelopeJS Cloud runs `dev.Dockerfile` as a development environment and `frontend.Dockerfile` as the production app image. The production image builds the backend and the dashboard, then starts them with `ajs-dms start` on port 3001. Read its variables under "Run in production".
+
+The development environment sets these variables:
 
 - `ANTELOPE_CLOUD_REPOSITORY`, the GitHub repository as `owner/name`. When it is set, the image clones it into `/workspace/app` and runs the DMS there.
 - `ANTELOPE_CLOUD_SECRET_KEY`, the Cloud module's `secretKey`, at least 32 characters. Without it the module stays off and the dashboard shows no Cloud page.
@@ -174,6 +176,10 @@ In production, the backend refuses to start until you set these secrets, each to
 - `DMS_HTML_RENDER_SECRET` signs the backend's calls to the dashboard's HTML renderer. The dashboard needs the same value.
 
 It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
+
+`DMS_BOOTSTRAP_SECRET` maps to the backend's `frontend.bootstrapSecret`. A dashboard that runs apart from the backend, such as `frontend.Dockerfile` in production, sends it to fetch the backend's manifest, and the backend refuses the request without it. Give the dashboard and the backend the same value. Local development reads it from `.antelope/dms-dev.json`, so it needs no variable.
+
+On AntelopeJS Cloud, the production image takes the same Cloud variables as the development one: `ANTELOPE_CLOUD_SECRET_KEY` (at least 32 characters; without it the Cloud module stays off), `ANTELOPE_CLOUD_API_URL`, and `ANTELOPE_CLOUD_TOKEN` with `ANTELOPE_CLOUD_PROJECT_ID` (set both or neither).
 
 </details>
 
