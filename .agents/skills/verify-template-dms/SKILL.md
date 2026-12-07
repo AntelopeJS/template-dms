@@ -29,6 +29,7 @@ Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`). The re
 | `antelope.config.ts` | `pnpm run typecheck`. It checks the config through `tsconfig.config.json`. |
 | An export, an entry point or a dependency in `package.json` | `pnpm run knip`. After a dependency change, `pnpm install` and commit `pnpm-lock.yaml`. Leave the lockfile and range checks to CI. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
+| `.claude/settings.json`, the `postinstall` script or `@antelopejs/agent-skills` in `package.json` | `pnpm install`, then `test -e .agents/skills/dms--dms/SKILL.md && test -e .claude/skills/dms--dms/SKILL.md`: the sync links the `dms` skill for Claude Code and Codex. Assert only `dms--dms`: the doctor and testing skills ship in a later `@antelopejs/dms`. `pnpm run test` checks the settings and the script. |
 | `compose.yaml` | `docker compose config -q`. It checks the file parses and resolves. No CI job builds the image or starts the stack. |
 | `dev.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, and `pnpm run typecheck` for `docker/git-credential.mjs`. No CI job builds or runs the images: say so in your pull request. |
 | `README.md` | The "Any file" row. CI checks the docs (`docs-files` in `ci.yml`). |
