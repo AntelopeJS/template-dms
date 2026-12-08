@@ -60,7 +60,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-assistant",
-        version: "<0.6.0",
+        version: "~0.6.0",
       },
       config: {
         backendUrl: "${@api.API_LOCAL_BASE_URL}",
@@ -70,7 +70,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-antelope-cloud",
-        version: ">=0.1.2 <0.2.0",
+        version: "~0.2.0",
       },
       config: {
         repositoryPath: __dirname,
@@ -91,7 +91,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/auth-jwt",
-        version: "~1.1.3",
+        version: "~1.2.0",
       },
       config: {
         secret: "dev",

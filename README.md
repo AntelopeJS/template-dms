@@ -172,7 +172,7 @@ The development environment sets these variables:
 In production, the backend refuses to start until you set these secrets, each to a long random value:
 
 - `JWT_SECRET` signs the dashboard's session tokens.
-- `AUTH_JWT_SECRET` signs the tokens of the `auth-jwt` module.
+- `AUTH_JWT_SECRET` signs the tokens of the `auth-jwt` module. It needs at least 32 bytes, such as the output of `openssl rand -base64 48`.
 - `DMS_HTML_RENDER_SECRET` signs the backend's calls to the dashboard's HTML renderer. The dashboard needs the same value.
 
 It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
