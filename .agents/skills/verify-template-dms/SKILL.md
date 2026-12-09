@@ -7,7 +7,7 @@ description: How to check a change in template-dms, the DMS starter project, bef
 
 CI runs every check on every pull request, and the merge queue runs them again on the merged result. You check only what you changed.
 
-This repo has no test files. Its `test` script is `pnpm run build`, so the build is the test. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
+Its `test` script runs `pnpm run build`, then `docker/skills-sync.test.mjs`, which checks the skill sync wiring in `package.json` and `.claude/settings.json`. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
 
 ## Setup
 
