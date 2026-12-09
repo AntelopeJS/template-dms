@@ -1,4 +1,4 @@
-<img data-illustration src="./.github/readme/starter.svg" width="100%" alt="A terminal types npx @antelopejs/core project init my-app --template dms-starter, then cd my-app and docker compose up. The DMS reports ready, then the assistant's onboarding connects your own database. Caption: Your database. Your project.">
+<img data-illustration src="./.github/readme/starter.svg" width="100%" alt="A terminal types npx @antelopejs/core project init my-app --template dms, then cd my-app and docker compose up. The DMS reports ready, then the assistant's onboarding connects your own database. Caption: Your database. Your project.">
 
 <div align="center">
 
@@ -21,7 +21,7 @@ Want to try it on sample data first? Use [`template-dms-connect-demo`](https://g
 You need git, Node.js 24, and Docker with Compose v2.
 
 ```bash
-npx @antelopejs/core project init my-project --template dms-starter
+npx @antelopejs/core project init my-project --template dms
 cd my-project
 docker compose up
 ```
@@ -109,7 +109,7 @@ Create the project and install its packages. The template's init skips the insta
 
 ```bash
 corepack enable
-npx @antelopejs/core project init my-project --template dms-starter --yes
+npx @antelopejs/core project init my-project --template dms --yes
 cd my-project
 pnpm install
 ```
