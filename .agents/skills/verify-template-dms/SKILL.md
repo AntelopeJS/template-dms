@@ -7,7 +7,7 @@ description: How to check a change in template-dms, the DMS starter project, bef
 
 CI runs every check on every pull request, and the merge queue runs them again on the merged result. You check only what you changed.
 
-This repo has no test files. Its `test` script is `pnpm run build`, so the build is the test. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
+Its `test` script runs `pnpm run build`, then `docker/skills-sync.test.mjs`, which checks the skill sync wiring in `package.json` and `.claude/settings.json`. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
 
 ## Setup
 
@@ -31,7 +31,7 @@ Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`). The re
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | `.claude/settings.json`, the `postinstall` script or `@antelopejs/agent-skills` in `package.json` | `pnpm install`, then `test -e .agents/skills/dms--dms/SKILL.md && test -e .claude/skills/dms--dms/SKILL.md`: the sync links the `dms` skill for Claude Code and Codex. `pnpm run test` checks the settings and the script. |
 | `compose.yaml` | `docker compose config -q`. It checks the file parses and resolves. No CI job builds the image or starts the stack. |
-| `dev.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, and `pnpm run typecheck` for `docker/git-credential.mjs`. No CI job builds or runs the images: say so in your pull request. |
+| `local.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, then `docker compose up --build` until the `dms` log prints the setup wizard's address. No CI job builds or runs the images: say so in your pull request. |
 | A file under `design/` | The "Any file" row. No local command or CI job compiles the design system. The `dms` package reads `design/` when the dashboard starts. Say so in your pull request. |
 | `README.md` | The "Any file" row. CI checks the docs (`docs-files` in `ci.yml`). |
 | A file `antelopejs-sync --profile template` writes (`.github/workflows/ci.yml`, `oxlint.config.ts`, `oxfmt.config.ts`, `.gitattributes`, `guardrails.suppressions.json`, the AGENTS.md Guardrails block, the entries it owns in `package.json`) | Nothing by hand: the next sync reverts it. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. The repo stays on the template profile, so a project made from it gets no org hooks or internal skills: never switch it to the full profile. |
