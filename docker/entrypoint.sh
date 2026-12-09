@@ -6,8 +6,6 @@ if [ -n "${DMS_CLIENT_BASE_URL:-}" ]; then
   export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
 fi
 
-[ -z "${ANTELOPE_CLOUD_REPOSITORY:-}" ] || exec sh /opt/dms/workspace.sh "$@"
-
 node_writes_app() {
   setpriv --reuid="$(id -u node)" --regid="$(id -g node)" --clear-groups \
     sh -c 'probe=$(mktemp -p /app .write-probe.XXXXXX) && rm -f "$probe"' 2>/dev/null

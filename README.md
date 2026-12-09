@@ -46,7 +46,7 @@ docker compose run --rm --no-deps -v ./.antelope/file-storage:/old:ro dms sh -c 
 
 You can then delete the project's `.antelope/file-storage` folder.
 
-The image holds its own copy of `dev.Dockerfile` and the scripts under `docker/`. After you edit them, run `docker compose up --build` to use the new version.
+The image holds its own copy of `local.Dockerfile` and the scripts under `docker/`. After you edit them, run `docker compose up --build` to use the new version.
 
 ## First run
 
@@ -152,15 +152,13 @@ When the log prints `Local: http://localhost:3001/`, open the onboarding address
 
 ### Run on AntelopeJS Cloud
 
-AntelopeJS Cloud runs `dev.Dockerfile` as a development environment and `frontend.Dockerfile` as the production app image. The production image builds the backend and the dashboard, then starts them with `ajs-dms start` on port 3001. Read its variables under "Run in production".
+AntelopeJS Cloud builds its own DMS development image for a development environment, and runs `frontend.Dockerfile` as the production app image. A repository with a `dev.Dockerfile` builds its development environment from that file instead. `local.Dockerfile` serves `docker compose` only. The production image builds the backend and the dashboard, then starts them with `ajs-dms start` on port 3001. Read its variables under "Run in production".
 
-The development environment sets these variables:
+`antelope.config.ts` reads these variables, which the development environment sets:
 
-- `ANTELOPE_CLOUD_REPOSITORY`, the GitHub repository as `owner/name`. When it is set, the image clones it into `/workspace/app` and runs the DMS there.
 - `ANTELOPE_CLOUD_SECRET_KEY`, the Cloud module's `secretKey`, at least 32 characters. Without it the module stays off and the dashboard shows no Cloud page.
 - `ANTELOPE_CLOUD_API_URL`, the Cloud API's origin.
 - `ANTELOPE_CLOUD_TOKEN` and `ANTELOPE_CLOUD_PROJECT_ID`, the environment's token and its project. Set both or neither.
-- `ANTELOPE_CLOUD_ENVIRONMENT_ID`, the environment. With the API URL, the token and the project, it lets `git push` ask Cloud for a GitHub credential.
 
 </details>
 

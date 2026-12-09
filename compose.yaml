@@ -4,8 +4,7 @@ services:
   dms:
     build:
       context: .
-      dockerfile: dev.Dockerfile
-      target: local
+      dockerfile: local.Dockerfile
     init: true
     ports:
       - "127.0.0.1:3001:3001"
