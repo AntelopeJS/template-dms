@@ -28,7 +28,7 @@ importers:
         version: 0.5.5(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database@0.4.6(@antelopejs/interface-core@0.5.4))
       '@antelopejs/interface-dms':
         specifier: ~0.18.0
-        version: 0.18.0(7469ae6364e412711f7a5c1ade7c89a5)
+        version: 0.18.1(7469ae6364e412711f7a5c1ade7c89a5)
       '@antelopejs/interface-file-storage':
         specifier: ~0.1.10
         version: 0.1.10(@antelopejs/interface-core@0.5.4)
@@ -41,19 +41,19 @@ importers:
         version: 0.11.3
       '@antelopejs/core':
         specifier: ~1.25.0
-        version: 1.25.3(mocha@12.0.3)
+        version: 1.25.5(mocha@12.0.3)
       '@antelopejs/dms':
         specifier: ~0.26.0
-        version: 0.26.0(@antelopejs/core@1.25.3(mocha@12.0.3))(bare-buffer@3.7.4)(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)
+        version: 0.26.1(@antelopejs/core@1.25.5(mocha@12.0.3))(bare-buffer@3.7.4)(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)
       '@antelopejs/dms-eslint-plugin':
         specifier: ~0.0.1
         version: 0.0.1(eslint@10.16.0(jiti@2.7.0))
       '@antelopejs/dms-frontend':
         specifier: ~0.11.19
-        version: 0.11.19(@antelopejs/core@1.25.3(mocha@12.0.3))
+        version: 0.11.20(@antelopejs/core@1.25.5(mocha@12.0.3))
       '@antelopejs/tooling-configs':
         specifier: ~0.11.1
-        version: 0.11.1(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.0)
+        version: 0.11.1(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4
@@ -95,8 +95,8 @@ packages:
     engines: {node: '>=20.19'}
     hasBin: true
 
-  '@antelopejs/core@1.25.3':
-    resolution: {integrity: sha512-cf78oIMK5EqyIfYQGlFuClHMo5GKfzlvqeifJqc8YhA9LaYLyk5q3Ou4QQDaSRm6fyanhHRvx/w9yoeYPGjKug==}
+  '@antelopejs/core@1.25.5':
+    resolution: {integrity: sha512-mwB1XjL9ok3lf86KXVoz6TzF753XMFwk2wc8eQPlAE1tAtEack1T8Hja3El9xTJ+HWx0fjYVLdZCbYuKKUjv1w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -105,8 +105,8 @@ packages:
       mocha:
         optional: true
 
-  '@antelopejs/dms-design@0.0.1':
-    resolution: {integrity: sha512-B6ZBfTl7dszzs4lnqhq8oxSWL+wB22uUUOWOiJ/Y4YuxygXtdYZDTomCBlfh1ayQCxnTKv1iUf/4GSxlUyQwGA==}
+  '@antelopejs/dms-design@0.0.2':
+    resolution: {integrity: sha512-qWJsFmeuIc8fpp/lZigdk+94eDpsVxI/vrV3RSQzETCBRDKC11QxvXR14fKT1dcOH1uxqMpYZQ8kCvCZYDshlQ==}
 
   '@antelopejs/dms-eslint-plugin@0.0.1':
     resolution: {integrity: sha512-96Y3PQBeSOhQTAVwQFHid4pLf5vcrTKPO9ipIU4Izu/Hn80iskW4DO+Tu4oEyd4t7mI4CLEyo8+F/RC2gTNIcQ==}
@@ -117,15 +117,15 @@ packages:
       eslint:
         optional: true
 
-  '@antelopejs/dms-frontend@0.11.19':
-    resolution: {integrity: sha512-AUFsScxmKwl2hIUJ5vwh10NPZz0I3bHvOir1VRDunvWq/0UW1wuJXggVlaCk48bRMq4KuZ5LJOuz4mlwpJO3ug==}
+  '@antelopejs/dms-frontend@0.11.20':
+    resolution: {integrity: sha512-RltpjUbXl2TxAR61HUxlTQZvbm6OnCcn/Bud8ipbIRCstIZSb7Fm93uTKL5v9Aot23sfePFWyXpsykM22nrsHw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
       '@antelopejs/core': ~1.25.0
 
-  '@antelopejs/dms@0.26.0':
-    resolution: {integrity: sha512-2hy8t2+cyjet4RyRRCdL3Ay5shRk9SpnOEaWHSgh3+jRH2X6xHU0uYfP+L1BxE6MIzVSRJwozuXOrjM/J9Hn6w==}
+  '@antelopejs/dms@0.26.1':
+    resolution: {integrity: sha512-5E34AP+AGym4mlPNzpimK6cwkVcjtL0kwYaRacQBsD0SOQozzsCcJoW3T9oe0MvwTy+rvHVsZMl2jeQApdCqxw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@antelopejs/core': ~1.25.0
@@ -184,13 +184,13 @@ packages:
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
 
-  '@antelopejs/interface-dms-builder@0.6.7':
-    resolution: {integrity: sha512-77yZ0qVemnwguqVnydRYIFJIoEblvUNmTb63k47jDqn06AnoOZRwDQfcGqvUFSnfoXpIzTsY82X9VWZKG41e8Q==}
+  '@antelopejs/interface-dms-builder@0.6.8':
+    resolution: {integrity: sha512-Ml6iE9+3osQu8ZSFG0ldfvXGvzscrPPgVM7HspgoAf8lCKO7l4cn/sayECMpfC1ltRRAJNlc5SMX2BEvYWFM5Q==}
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.2
 
-  '@antelopejs/interface-dms@0.18.0':
-    resolution: {integrity: sha512-YaYy8I+wcssPGDCR+GcnphtZxLbD85lYkFYO7LJN2jRU7B1JM6E6LwNeOeFRP42syPWJQrjHawBr/kPz/NKr4g==}
+  '@antelopejs/interface-dms@0.18.1':
+    resolution: {integrity: sha512-oBv4GD+FuqaqsjA0BSsH8pyRDXvcdBIU/bXqw01M4x9rCkqc/6iehrblrw3/umxNrN+jE2F8/4H9qv2gGVYWJw==}
     peerDependencies:
       '@antelopejs/interface-api': ~0.3.5
       '@antelopejs/interface-api-util': ~0.3.3
@@ -386,12 +386,12 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@intlify/message-compiler@11.4.16':
-    resolution: {integrity: sha512-p4lDWmBAsi3ja+PuEfPRavYyvqkYn/Upxz7UpnyI9LgIIy8XawcGIDzN+k99Z+99etO3HmDXGeTxnJIJGgSZ+g==}
+  '@intlify/message-compiler@11.4.27':
+    resolution: {integrity: sha512-dXPsbRbhcVRtM7TZ7DWOTEfH7K1JqPYu71pRflDyYeSuwk8NBUGBmx0TJyLJ7cfP6stHcv8d9QkfzMQS96Msbg==}
     engines: {node: '>= 22'}
 
-  '@intlify/shared@11.4.16':
-    resolution: {integrity: sha512-xehmkbEgbbNh/V+d8r3hFup0ViaN29YTJSAfRr28C54rxjyZEO0RNQKqW7VVajj16gLdglotNjiq+sIVNtHGzw==}
+  '@intlify/shared@11.4.27':
+    resolution: {integrity: sha512-LkE3y48/xicwZXLCOjxrARo4gvsaZWMf96WFfKpI9Uw2SujWN45kojyZjnXcuZ65t/taWc9k7dsRIVmG8/Us0Q==}
     engines: {node: '>= 22'}
 
   '@ioredis/commands@1.10.0':
@@ -400,6 +400,10 @@ packages:
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
     engines: {node: '>=12'}
+
+  '@isaacs/fs-minipass@4.0.1':
+    resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
+    engines: {node: '>=18.0.0'}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -1331,6 +1335,10 @@ packages:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
 
+  brace-expansion@5.1.4:
+    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
+    engines: {node: 20 || >=22}
+
   browser-stdout@1.3.1:
     resolution: {integrity: sha512-qhAVI1+Av2X7qelOfAIYwXONood6XlZE/fXaBSmW/T5SzLAmCgzi+eiWE7fUvbHaeNBQH13UftjpXxsfLkMpgw==}
 
@@ -1354,6 +1362,10 @@ packages:
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
+
+  chownr@3.0.0:
+    resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
+    engines: {node: '>=18'}
 
   cliui@8.0.1:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
@@ -1558,8 +1570,8 @@ packages:
   fast-string-width@3.0.2:
     resolution: {integrity: sha512-gX8LrtNEI5hq8DVUfRQMbr5lpaS4nMIWV+7XEbXk2b8kiQIizgnlr12B4dA3ZEx3308ze0O4Q1R+cHts8kyUJg==}
 
-  fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
   fd-package-json@2.0.0:
     resolution: {integrity: sha512-jKmm9YtsNXN789RS/0mSzOC1NUq9mkVd65vbSSVsKdjGvYXBuE4oWe2QOEoFeRmJg+lPuZxpmrfFclNhoRMneQ==}
@@ -1652,8 +1664,8 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  ignore@7.0.14:
-    resolution: {integrity: sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==}
+  ignore@7.0.17:
+    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
   imurmurhash@0.1.4:
@@ -1710,8 +1722,8 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.5.1:
+    resolution: {integrity: sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==}
     hasBin: true
 
   jsdom@29.1.1:
@@ -1804,6 +1816,10 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
+  minimatch@11.0.12:
+    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -1819,6 +1835,10 @@ packages:
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
+
+  minizlib@3.1.0:
+    resolution: {integrity: sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==}
+    engines: {node: '>= 18'}
 
   mmdb-lib@3.0.5:
     resolution: {integrity: sha512-fBhq5SQHKXwL4dPwF4/Xesw6Ai5nsPlft7RWQwBOm5fhfrQs0r1dR7FbLCaaKH9pkub2s4BKrHAeZUjq+KrX7g==}
@@ -1945,8 +1965,8 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.65.0:
-    resolution: {integrity: sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2061,8 +2081,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@7.1.4:
-    resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
+  serialize-javascript@7.1.5:
+    resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
   shebang-command@2.0.0:
@@ -2141,9 +2161,9 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
-  tar@8.0.5:
-    resolution: {integrity: sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==}
-    engines: {node: '>=22'}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
+    engines: {node: '>=18'}
 
   teex@1.0.1:
     resolution: {integrity: sha512-eYE6iEI62Ni1H8oIa7KlDU6uQBtqr4Eajni3wX7rpfXD8ysFx8z0+dri+KWEPWpBsxXfxu58x/0jvTVT1ekOSg==}
@@ -2207,8 +2227,8 @@ packages:
   ua-is-frozen@0.1.2:
     resolution: {integrity: sha512-RwKDW2p3iyWn4UbaxpP2+VxwqXh0jpvdxsYpZ5j/MLLiQOfbsV5shpgQiw93+KMYQPcteeMQ289MaAFzs3G9pw==}
 
-  ua-parser-js@2.0.10:
-    resolution: {integrity: sha512-t+3Ktbq0Ies2vaSezfOaWiolH4OigQIO1dk+1xDpOydB1COVPocVYOrEV5rqZ0kFY9XYG1v9LutCyMgYBpABcw==}
+  ua-parser-js@2.0.11:
+    resolution: {integrity: sha512-psggL9R6FzKvSinyTHEMZZWqFFqmcEidWD38AJm6/Axk0TUyrIyeK/MKUhZCf/2xCVRqAgr1fBNspE1bxmUTyg==}
     hasBin: true
 
   unbash@6.0.5:
@@ -2285,6 +2305,10 @@ packages:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
 
+  yallist@5.0.0:
+    resolution: {integrity: sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==}
+    engines: {node: '>=18'}
+
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
     engines: {node: '>= 14.6'}
@@ -2318,7 +2342,7 @@ snapshots:
 
   '@antelopejs/agent-skills@0.11.3': {}
 
-  '@antelopejs/core@1.25.3(mocha@12.0.3)':
+  '@antelopejs/core@1.25.5(mocha@12.0.3)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       '@clack/prompts': 1.9.0
@@ -2330,13 +2354,13 @@ snapshots:
       proper-lockfile: 4.1.2
       reflect-metadata: 0.2.2
       semver: 7.8.6
-      tar: 8.0.5
+      tar: 7.5.24
       typescript: 5.9.3
       yaml: 2.9.1
     optionalDependencies:
       mocha: 12.0.3
 
-  '@antelopejs/dms-design@0.0.1':
+  '@antelopejs/dms-design@0.0.2':
     dependencies:
       postcss: 8.5.34
       zod: 4.6.7
@@ -2345,13 +2369,13 @@ snapshots:
     optionalDependencies:
       eslint: 10.16.0(jiti@2.7.0)
 
-  '@antelopejs/dms-frontend@0.11.19(@antelopejs/core@1.25.3(mocha@12.0.3))':
+  '@antelopejs/dms-frontend@0.11.20(@antelopejs/core@1.25.5(mocha@12.0.3))':
     dependencies:
-      '@antelopejs/core': 1.25.3(mocha@12.0.3)
-      '@intlify/message-compiler': 11.4.16
+      '@antelopejs/core': 1.25.5(mocha@12.0.3)
+      '@intlify/message-compiler': 11.4.27
       chokidar: 4.0.3
       commander: 13.1.0
-      ignore: 7.0.14
+      ignore: 7.0.17
       semver: 7.8.6
       yaml: 2.9.1
     optionalDependencies:
@@ -2361,10 +2385,10 @@ snapshots:
       '@oxc-parser/binding-linux-x64-gnu': 0.160.0
       '@oxc-parser/binding-win32-x64-msvc': 0.160.0
 
-  '@antelopejs/dms@0.26.0(@antelopejs/core@1.25.3(mocha@12.0.3))(bare-buffer@3.7.4)(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@antelopejs/dms@0.26.1(@antelopejs/core@1.25.5(mocha@12.0.3))(bare-buffer@3.7.4)(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       2fa: 0.1.2
-      '@antelopejs/dms-design': 0.0.1
+      '@antelopejs/dms-design': 0.0.2
       '@antelopejs/dms-eslint-plugin': 0.0.1(eslint@10.16.0(jiti@2.7.0))
       '@antelopejs/interface-api': 0.3.6(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-api-util': 0.3.3(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)
@@ -2372,8 +2396,8 @@ snapshots:
       '@antelopejs/interface-data-api': 0.8.4(@antelopejs/interface-api-util@0.3.3(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database-decorators@0.5.5(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database@0.4.6(@antelopejs/interface-core@0.5.4)))(@antelopejs/interface-database@0.4.6(@antelopejs/interface-core@0.5.4))
       '@antelopejs/interface-database': 0.4.6(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-database-decorators': 0.5.5(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database@0.4.6(@antelopejs/interface-core@0.5.4))
-      '@antelopejs/interface-dms': 0.18.0(7469ae6364e412711f7a5c1ade7c89a5)
-      '@antelopejs/interface-dms-builder': 0.6.7(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-dms': 0.18.1(7469ae6364e412711f7a5c1ade7c89a5)
+      '@antelopejs/interface-dms-builder': 0.6.8(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-email': 0.2.2(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-file-storage': 0.1.10(@antelopejs/interface-core@0.5.4)
       '@csstools/css-tokenizer': 4.0.3
@@ -2395,14 +2419,14 @@ snapshots:
       smol-toml: 1.9.1
       striptags: 3.2.0
       ts-morph: 28.0.0
-      ua-parser-js: 2.0.10
+      ua-parser-js: 2.0.11
       zod: 4.6.7
     optionalDependencies:
-      '@antelopejs/core': 1.25.3(mocha@12.0.3)
+      '@antelopejs/core': 1.25.5(mocha@12.0.3)
       '@antelopejs/interface-database-catalog': 0.1.2(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-dms-automation': 0.7.5(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis': 0.0.12(@antelopejs/interface-core@0.5.4)
-      playwright-core: 1.65.0
+      playwright-core: 1.65.2
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -2456,11 +2480,11 @@ snapshots:
       '@antelopejs/interface-core': 0.5.4
     optional: true
 
-  '@antelopejs/interface-dms-builder@0.6.7(@antelopejs/interface-core@0.5.4)':
+  '@antelopejs/interface-dms-builder@0.6.8(@antelopejs/interface-core@0.5.4)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
 
-  '@antelopejs/interface-dms@0.18.0(7469ae6364e412711f7a5c1ade7c89a5)':
+  '@antelopejs/interface-dms@0.18.1(7469ae6364e412711f7a5c1ade7c89a5)':
     dependencies:
       '@antelopejs/interface-api': 0.3.6(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-api-util': 0.3.3(@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)
@@ -2488,7 +2512,7 @@ snapshots:
       - supports-color
     optional: true
 
-  '@antelopejs/tooling-configs@0.11.1(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.0)':
+  '@antelopejs/tooling-configs@0.11.1(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)':
     dependencies:
       '@oxlint/plugins': 1.96.0
       dts-bundle-generator: 9.5.1
@@ -2520,7 +2544,7 @@ snapshots:
       knip: 6.48.0
       oxfmt: 0.81.0
       oxlint: 1.96.0(oxlint-tsgolint@7.0.2009)
-      playwright-core: 1.65.0
+      playwright-core: 1.65.2
 
   '@asamuzakjp/css-color@5.1.11':
     dependencies:
@@ -2561,14 +2585,14 @@ snapshots:
   '@clack/core@1.6.0':
     dependencies:
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@csstools/color-helpers@6.1.3': {}
@@ -2659,12 +2683,12 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@intlify/message-compiler@11.4.16':
+  '@intlify/message-compiler@11.4.27':
     dependencies:
-      '@intlify/shared': 11.4.16
+      '@intlify/shared': 11.4.27
       source-map-js: 1.3.0
 
-  '@intlify/shared@11.4.16': {}
+  '@intlify/shared@11.4.27': {}
 
   '@ioredis/commands@1.10.0':
     optional: true
@@ -2677,6 +2701,10 @@ snapshots:
       strip-ansi-cjs: strip-ansi@6.0.1
       wrap-ansi: 8.1.0
       wrap-ansi-cjs: wrap-ansi@7.0.0
+
+  '@isaacs/fs-minipass@4.0.1':
+    dependencies:
+      minipass: 7.1.3
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -3014,7 +3042,7 @@ snapshots:
 
   '@ts-morph/common@0.29.1':
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.12
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
@@ -3274,6 +3302,10 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
+  brace-expansion@5.1.4:
+    dependencies:
+      balanced-match: 4.0.4
+
   browser-stdout@1.3.1:
     optional: true
 
@@ -3302,6 +3334,8 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
     optional: true
+
+  chownr@3.0.0: {}
 
   cliui@8.0.1:
     dependencies:
@@ -3508,7 +3542,7 @@ snapshots:
     dependencies:
       fast-string-truncated-width: 3.0.3
 
-  fast-wrap-ansi@0.2.2:
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
@@ -3605,7 +3639,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  ignore@7.0.14: {}
+  ignore@7.0.17: {}
 
   imurmurhash@0.1.4: {}
 
@@ -3656,7 +3690,7 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  js-yaml@5.5.0:
+  js-yaml@5.5.1:
     dependencies:
       argparse: 3.0.4
     optional: true
@@ -3776,6 +3810,11 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.12
 
+  minimatch@11.0.12:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.4
+
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -3791,6 +3830,10 @@ snapshots:
 
   minipass@7.1.3: {}
 
+  minizlib@3.1.0:
+    dependencies:
+      minipass: 7.1.3
+
   mmdb-lib@3.0.5: {}
 
   mocha@12.0.3:
@@ -3803,11 +3846,11 @@ snapshots:
       glob: 13.0.7
       is-path-inside: 4.0.0
       is-unicode-supported: 0.1.0
-      js-yaml: 5.5.0
+      js-yaml: 5.5.1
       minimatch: 10.2.6
       ms: 2.1.3
       picocolors: 1.1.1
-      serialize-javascript: 7.1.4
+      serialize-javascript: 7.1.5
       strip-json-comments: 5.1.0
       supports-color: 8.1.1
       workerpool: 10.0.3
@@ -3984,7 +4027,7 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.0:
+  playwright-core@1.65.2:
     optional: true
 
   postcss-selector-parser@7.2.1:
@@ -4097,7 +4140,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  serialize-javascript@7.1.4:
+  serialize-javascript@7.1.5:
     optional: true
 
   shebang-command@2.0.0:
@@ -4181,7 +4224,13 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.0.5: {}
+  tar@7.5.24:
+    dependencies:
+      '@isaacs/fs-minipass': 4.0.1
+      chownr: 3.0.0
+      minipass: 7.1.3
+      minizlib: 3.1.0
+      yallist: 5.0.0
 
   teex@1.0.1:
     dependencies:
@@ -4241,7 +4290,7 @@ snapshots:
 
   ua-is-frozen@0.1.2: {}
 
-  ua-parser-js@2.0.10:
+  ua-parser-js@2.0.11:
     dependencies:
       detect-europe-js: 0.1.2
       is-standalone-pwa: 0.1.1
@@ -4315,6 +4364,8 @@ snapshots:
   xmlchars@2.2.0: {}
 
   y18n@5.0.8: {}
+
+  yallist@5.0.0: {}
 
   yaml@2.9.1: {}
 
