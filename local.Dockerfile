@@ -29,6 +29,6 @@ RUN corepack prepare pnpm@10.34.9 --activate
 USER root
 ENV HOME=/home/node
 WORKDIR /app
-COPY docker/ /opt/dms/
+COPY --chmod=755 docker/ /opt/dms/
 ENTRYPOINT ["sh", "/opt/dms/entrypoint.sh"]
 CMD ["sh", "/opt/dms/start.sh"]
