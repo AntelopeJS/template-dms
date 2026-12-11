@@ -53,7 +53,7 @@ importers:
         version: 0.11.21(@antelopejs/core@1.25.5(mocha@12.0.3))
       '@antelopejs/tooling-configs':
         specifier: ~0.11.1
-        version: 0.11.3(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)
+        version: 0.11.4(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4
@@ -215,8 +215,8 @@ packages:
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
 
-  '@antelopejs/tooling-configs@0.11.3':
-    resolution: {integrity: sha512-5ri2Uv9wDC2967paogeRbZ8miI3+d68KDg98EWJxdrDONmtO6TpdU+Z4ecfyDEkRz0GjTCudjOlpe1k6jin5lg==}
+  '@antelopejs/tooling-configs@0.11.4':
+    resolution: {integrity: sha512-f93OFCI85tGOlYKkgVRUCYj1ycYSC3tYYMkiE0gE1GE2o00vhzNt8UMMkMeYuUJKBfPPnuLlZCxotSMkz/5pFw==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -1793,8 +1793,8 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.5.4:
-    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
+  lru-cache@11.6.0:
+    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
 
   mdn-data@2.27.1:
@@ -2492,7 +2492,7 @@ snapshots:
       - supports-color
     optional: true
 
-  '@antelopejs/tooling-configs@0.11.3(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)':
+  '@antelopejs/tooling-configs@0.11.4(knip@6.48.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))(playwright-core@1.65.2)':
     dependencies:
       '@oxlint/plugins': 1.96.0
       dts-bundle-generator: 9.5.1
@@ -3678,7 +3678,7 @@ snapshots:
       decimal.js: 10.6.0
       html-encoding-sniffer: 6.0.0
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.5.4
+      lru-cache: 11.6.0
       parse5: 8.1.1
       saxes: 6.0.0
       symbol-tree: 3.2.4
@@ -3771,7 +3771,7 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.5.4: {}
+  lru-cache@11.6.0: {}
 
   mdn-data@2.27.1: {}
 
@@ -3978,13 +3978,13 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.0
       minipass: 7.1.3
     optional: true
 
   path-scurry@3.0.0:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.0
       minipass: 7.1.3
 
   picocolors@1.1.1: {}
