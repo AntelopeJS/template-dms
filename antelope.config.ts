@@ -37,7 +37,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms",
-        version: "~0.28.0",
+        version: "~0.30.0",
       },
       config: {
         apiBaseUrl: "${@api.API_PUBLIC_BASE_URL}",
@@ -91,7 +91,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/auth-jwt",
-        version: "~1.2.0",
+        version: "~1.3.0",
       },
       config: {
         secret: "dev",
@@ -101,7 +101,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/api",
-        version: "~1.7.13",
+        version: "~1.8.0",
       },
       config: {
         servers: [{ protocol: "http", port: 5010 }],
@@ -111,7 +111,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/file-storage-local",
-        version: ">=0.2.3 <0.3.0",
+        version: "<0.4.0",
       },
       config: {
         storagePath: ".antelope/file-storage",
