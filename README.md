@@ -60,7 +60,7 @@ Open that address and create the administrator account. The wizard reads the set
 
 ## Connect your own database
 
-In the assistant's onboarding popup, choose **Start from an existing database** and paste a PostgreSQL, MySQL / MariaDB, MongoDB or RethinkDB connection URL. The URL is saved in this project's `.env`. Access is **Read only** by default: the DMS reads the schema and the rows and writes nothing. Choose **Read and write** only if you want to edit rows from the DMS. After the analysis, untick the tables you don't need, then choose **Generate a first mockup** or **Build directly**. The assistant writes a TypeScript page for each table you keep, in this repository.
+In the assistant's onboarding popup, choose **Connect your database** and paste a PostgreSQL, MySQL / MariaDB, MongoDB or RethinkDB connection URL. The URL is saved in this project's `.env`. Access is **Read only** by default: the DMS reads the schema and the rows and writes nothing. Choose **Read and write** only if you want to edit rows from the DMS. After the analysis, untick the tables you don't need, then choose **Generate a first mockup** or **Build directly**. The assistant writes a TypeScript page for each table you keep, in this repository.
 
 Without Docker, use `localhost` as the host of a database on your machine. With Docker, the DMS runs in a container. Use `host.docker.internal` as the host to reach a database on your machine. To reach a database in another container, put it on the same Compose network and use its service name.
 
