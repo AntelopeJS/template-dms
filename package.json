@@ -34,7 +34,7 @@
     "@antelopejs/interface-database-decorators": "~0.6.0",
     "@antelopejs/interface-dms": "~0.20.0",
     "@antelopejs/interface-file-storage": "~0.1.10",
-    "@openai/codex": "0.172.0"
+    "@openai/codex": "0.176.0"
   },
   "devDependencies": {
     "@antelopejs/agent-skills": "~0.13.0",
