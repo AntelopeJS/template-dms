@@ -69,7 +69,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-antelope-cloud",
-        version: "~0.5.0",
+        version: "~0.6.0",
       },
       config: {
         repositoryPath: __dirname,
