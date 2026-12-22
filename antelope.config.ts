@@ -86,6 +86,13 @@ export default defineConfig({
         url: "postgres://postgres:postgres@localhost:5432/dms",
       },
     },
+    "event-store-database": {
+      source: {
+        type: "package",
+        package: "@antelopejs/event-store-database",
+        version: "~0.1.0",
+      },
+    },
     "auth-jwt": {
       source: {
         type: "package",
