@@ -129,7 +129,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/nodemailer",
-        version: ">=0.0.15 <0.1.0",
+        version: "~0.1.0",
       },
       config: {
         ethereal: true,
