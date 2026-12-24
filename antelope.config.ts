@@ -80,10 +80,17 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/postgres",
-        version: ">=0.4.9 <0.5.0",
+        version: ">=0.4.13 <0.5.0",
       },
       config: {
         url: "postgres://postgres:postgres@localhost:5432/dms",
+      },
+    },
+    "event-store-database": {
+      source: {
+        type: "package",
+        package: "@antelopejs/event-store-database",
+        version: "~0.1.0",
       },
     },
     "auth-jwt": {
@@ -100,7 +107,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/api",
-        version: "~1.8.0",
+        version: "~1.9.0",
       },
       config: {
         servers: [{ protocol: "http", port: 5010 }],
