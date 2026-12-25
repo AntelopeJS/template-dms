@@ -191,6 +191,8 @@ It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUB
 
 `DMS_CLIENT_IP_HEADER` maps to the backend's `auth.clientIpHeader`, the header its reverse proxy overwrites with the visitor's address: AntelopeJS Cloud sets it to `X-Client-IP`, and unset, the backend sees the connection's address.
 
+Set `SMTP_HOST` to your SMTP server to send e-mail, and `SMTP_PORT` (587 by default), `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` where the server needs them. Without `SMTP_HOST`, every e-mail goes to a temporary [Ethereal](https://ethereal.email) test mailbox and reaches no recipient, as in development, and each production start warns about it. If you replace the `nodemailer` module with another provider, remove that warning from `src/index.ts`.
+
 `DMS_BOOTSTRAP_SECRET` maps to the backend's `frontend.bootstrapSecret`. A dashboard that runs apart from the backend, such as `frontend.Dockerfile` in production, sends it to fetch the backend's manifest, and the backend refuses the request without it. Give the dashboard and the backend the same value. Local development reads it from `.antelope/dms-dev.json`, so it needs no variable.
 
 On AntelopeJS Cloud, the production image takes the same Cloud variables as the development one: `ANTELOPE_CLOUD_SECRET_KEY` (at least 32 characters; without it the Cloud module stays off), `ANTELOPE_CLOUD_API_URL`, and `ANTELOPE_CLOUD_TOKEN` with `ANTELOPE_CLOUD_PROJECT_ID` (set both or neither).
