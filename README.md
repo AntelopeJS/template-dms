@@ -189,7 +189,17 @@ In production, the backend refuses to start until you set these secrets, each to
 
 It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
 
+Give the dashboard `DMS_OAUTH_RELAY_SECRET`, even if you use no login provider. Without it, sign-in with GitHub or Google fails, and a user who changes their password or signs out their other sessions is signed out too. Compute it from the backend's `JWT_SECRET`, and again each time you change that secret:
+
+```bash
+JWT_SECRET="<the backend's JWT_SECRET>" node -p "require('node:crypto').createHmac('sha256', process.env.JWT_SECRET).update('oauth-relay').digest('hex')"
+```
+
 `DMS_CLIENT_IP_HEADER` maps to the backend's `auth.clientIpHeader`, the header its reverse proxy overwrites with the visitor's address: AntelopeJS Cloud sets it to `X-Client-IP`, and unset, the backend sees the connection's address.
+
+If your platform has no such header, add `trustedProxies: 1` to `auth` in the `dms` entry of `antelope.config.ts`, and let only the dashboard reach the API. The backend then reads the visitor's address from the dashboard instead of counting all visitors as one. The 1 stands for the dashboard. Count the proxies in front of it in the dashboard's `DMS_TRUSTED_PROXY_HOPS`. [Client address behind proxies](https://dms.antelopejs.com/docs/shipping/configuration#client-address-behind-proxies) covers other setups. Write the number in the file, because the DMS counts a value from an environment variable as 0.
+
+Behind Cloudflare, set `DMS_COUNTRY_HEADER=CF-IPCountry` on the dashboard, so that a sign-in from a new country sends an alert.
 
 Set `SMTP_HOST` to your SMTP server to send e-mail, and `SMTP_PORT` (587 by default), `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` where the server needs them. Without `SMTP_HOST`, every e-mail goes to a temporary [Ethereal](https://ethereal.email) test mailbox and reaches no recipient, as in development, and each production start warns about it. If you replace the `nodemailer` module with another provider, remove that warning from `src/index.ts`.
 
