@@ -1,4 +1,4 @@
-<img data-illustration src="./.github/readme/starter.svg" width="100%" alt="A terminal types npx @antelopejs/core project init my-app --template dms, then cd my-app and docker compose up. The DMS reports ready, then the assistant's onboarding connects your own database. Caption: Your database. Your project.">
+<img data-illustration src="./.github/readme/starter.svg" width="100%" alt="A terminal types npx @antelopejs/core project init my-app --template dms, then cd my-app and docker compose up. The DMS reports ready, then you connect your own database from the New mockup page. Caption: Your database. Your project.">
 
 <div align="center">
 
@@ -58,9 +58,21 @@ There are no default credentials. When no administrator exists, the backend prin
 
 Open that address and create the administrator account. The wizard reads the setup token from the address. If you set `DMS_SETUP_TOKEN`, the log shows `<DMS_SETUP_TOKEN>` in place of the token, and you use your own value.
 
+The wizard ends on a **ready** screen. Click **Create your first mockup** to open the **New mockup** page, where you [connect your AI](#ai-assistant) and, if you want, [your database](#connect-your-own-database).
+
 ## Connect your own database
 
-In the assistant's onboarding popup, choose **Connect your database** and paste a PostgreSQL, MySQL / MariaDB, MongoDB or RethinkDB connection URL. The URL is saved in this project's `.env`. Access is **Read only** by default: the DMS reads the schema and the rows and writes nothing. Choose **Read and write** only if you want to edit rows from the DMS. After the analysis, untick the tables you don't need, then choose **Generate a first mockup** or **Build directly**. The assistant writes a TypeScript page for each table you keep, in this repository.
+You connect a database while you create a mockup. The **New mockup** page shows its **Database** fields once your [AI login works](#ai-assistant).
+
+1. On the dashboard's home page, click **Create a mockup**.
+2. Under **Database (optional)**, set **Draw it over** to **Connect a new database…**.
+3. Pick PostgreSQL, MySQL / MariaDB, MongoDB, or RethinkDB, paste the connection URL, and click **Connect and analyse**.
+4. If the form asks you to install the engine's driver, run the command it shows in the project, then click **Connect and analyse** again. With Docker, put `docker compose exec -u node dms` before the command.
+5. If the account can write to the database, choose **Read only** or **Read and write**. With **Read only**, the DMS reads the schema and the rows and writes nothing.
+6. The project reloads and **Draw it over** returns to **No database**. Select your connection there.
+7. Describe the pages you want, then click **Create the mockup**.
+
+The URL is saved in this project's `.env`.
 
 Without Docker, use `localhost` as the host of a database on your machine. With Docker, the DMS runs in a container. Use `host.docker.internal` as the host to reach a database on your machine. To reach a database in another container, put it on the same Compose network and use its service name.
 
@@ -68,12 +80,14 @@ To try the Connect flow on a sample database first, use [`AntelopeJS/template-dm
 
 ## Build pages
 
-Pages start as a mockup. Describe what you need to the assistant, or choose **Start from scratch** in the onboarding popup, and the assistant drafts a mockup of real DMS blocks. The mockup has two modes:
+Pages start as a mockup. On the **New mockup** page, describe what you need, attach files if you have them, and click **Create the mockup**. The assistant draws the pages with real DMS blocks in the Studio. Without an AI login, the Studio gives you a prompt to copy into your own coding agent.
 
-- **Comment** mode. Click a block to leave a note on it for the assistant.
-- **Edit** mode. Add blocks from the catalog, move, duplicate, delete, and restyle them, and edit texts and pages in place.
+In the Studio, you can change the mockup yourself:
 
-When the mockup is right, press **Build it**. The assistant writes the pages as TypeScript in this repository, which you can edit and commit.
+- Pin a comment on a block or on the page, then click **Resolve with AI** to have the assistant apply it.
+- Open a page to add blocks from the catalog, move, duplicate, delete, and restyle them, and edit their texts.
+
+When the mockup is right, click **Build it**, then **Start the build**. The assistant writes the pages as TypeScript in this repository, which you can edit and commit.
 
 ## Design system
 
@@ -83,11 +97,11 @@ Ask the assistant for your colors, logo, or fonts. It changes `design/` through 
 
 ## AI assistant
 
-The assistant in the dashboard runs a coding agent in this project's folder, Claude Code or Codex, on your own subscription. Open the chat with the sparkle icon in the header, or press `Ctrl` `Shift` `K`. Its settings are under **Modules** > **Assistant**.
+The assistant in the dashboard runs a coding agent in this project's folder, Claude Code or Codex, on your own subscription. Open the chat with the sparkle icon on the right edge of the dashboard, or press `Ctrl` `Shift` `K`. Its settings are under **Modules** > **Assistant**.
 
-You set it up in the dashboard. After you create the administrator account, the assistant's onboarding opens on its own. It finds a Claude Code login you already have, or walks you through signing in to Claude or Codex, with Docker too.
+You connect your AI in the dashboard. While no login works, the **New mockup** page asks **Which AI do you use?** above its form. **Modules** > **Assistant** > **Settings** asks the same at any time. For Claude, run `claude setup-token` in a terminal on your machine and paste the token it prints. For Codex, click **Continue with ChatGPT**. A Claude Code or Codex login on the machine that runs the DMS is found without these steps.
 
-To skip that step in Docker, put `CLAUDE_CODE_OAUTH_TOKEN=<the output of claude setup-token>` in a `.env` file next to `compose.yaml`.
+To skip that step in Docker, put `CLAUDE_CODE_OAUTH_TOKEN=<the output of claude setup-token>` in a `.env` file next to `compose.yaml`, then run `docker compose up`.
 
 The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
 
@@ -100,10 +114,10 @@ The template ships `.mcp.json` and `.codex/config.toml`, the files the first sta
 
 ### Run without Docker
 
-You need git, Node.js 24, pnpm 10.34.9, and a PostgreSQL 16 or later server. The DMS keeps its own data in that PostgreSQL.
+You need git, Node.js 24, pnpm 10.34.10, and a PostgreSQL 16 or later server. The DMS keeps its own data in that PostgreSQL.
 
 - Node.js 24 is the version in `.nvmrc`.
-- pnpm 10.34.9 is the version that `packageManager` in `package.json` pins. Node.js 24 includes corepack, and `corepack enable` makes the `pnpm` command use that version.
+- pnpm 10.34.10 is the version that `packageManager` in `package.json` pins. Node.js 24 includes corepack, and `corepack enable` makes the `pnpm` command use that version.
 
 Create the project and install its packages. The template's init skips the install:
 
