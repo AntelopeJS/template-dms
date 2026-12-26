@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { afterEach, test } from "node:test";
 import { ImplementInterface } from "@antelopejs/interface-core";
 import listener from "@antelopejs/interface-core/logging/listener";
 import runtime from "@antelopejs/interface-core/runtime";
+import manifest from "../package.json" with { type: "json" };
 import { provide, start } from "../src/index.ts";
 
 /**
@@ -40,6 +42,16 @@ await test("nodemailer gets the SMTP port as a number, which it requires, and 58
   assert.equal(provide().SMTP_PORT, 587);
   process.env.SMTP_PORT = "2525";
   assert.equal(provide().SMTP_PORT, 2525);
+});
+
+await test("the dashboard finds every mail setting in the file package.json names, not a wrong path or a missing one", () => {
+  const { configVars, configVarsFile } = manifest.antelopeJs;
+  const published = execFileSync(
+    "node",
+    ["-p", `Object.keys(require("./${configVarsFile}").configVars()).join()`],
+    { encoding: "utf8" },
+  );
+  assert.equal(published.trim(), configVars.join());
 });
 
 await test("a production start on the test mailbox says so, and no other start does", async () => {

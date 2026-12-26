@@ -64,6 +64,7 @@
       "MAIL_ETHEREAL",
       "SMTP_PORT"
     ],
+    "configVarsFile": "dist/config-vars.js",
     "paths": {
       "@/*": [
         "*"
