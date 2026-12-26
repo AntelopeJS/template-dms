@@ -60,6 +60,10 @@
   "packageManager": "pnpm@10.34.10",
   "antelopeJs": {
     "baseUrl": "dist",
+    "configVars": [
+      "MAIL_ETHEREAL",
+      "SMTP_PORT"
+    ],
     "paths": {
       "@/*": [
         "*"

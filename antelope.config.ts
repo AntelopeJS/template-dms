@@ -11,6 +11,10 @@ export default defineConfig({
     DMS_CLIENT_IP_HEADER: "modules.dms.config.auth.clientIpHeader",
     API_PUBLIC_BASE_URL: "modules.api.config.publicBaseUrl",
     DMS_HTML_RENDER_SECRET: "modules.dms.config.htmlRender.serviceSecret",
+    SMTP_HOST: "modules.nodemailer.config.host",
+    SMTP_USER: "modules.nodemailer.config.auth.user",
+    SMTP_PASSWORD: "modules.nodemailer.config.auth.pass",
+    SMTP_FROM: "modules.nodemailer.config.defaults.from",
     FILE_STORAGE_PATH: "modules.file-storage-local.config.storagePath",
     ANTELOPE_CLOUD_SECRET_KEY: "modules.dms-antelope-cloud.config.secretKey",
     ANTELOPE_CLOUD_API_URL: "modules.dms-antelope-cloud.config.apiUrl",
@@ -124,6 +128,7 @@ export default defineConfig({
         storagePath: ".antelope/file-storage",
         baseUrl: "${@api.API_PUBLIC_BASE_URL}",
         defaultVisibility: "private",
+        stagingExpiration: 24 * 60 * 60,
       },
     },
     nodemailer: {
@@ -133,7 +138,8 @@ export default defineConfig({
         version: "~0.1.0",
       },
       config: {
-        ethereal: true,
+        ethereal: "${@template-dms.MAIL_ETHEREAL}",
+        port: "${@template-dms.SMTP_PORT}",
       },
     },
   },

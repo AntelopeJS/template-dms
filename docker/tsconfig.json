@@ -8,7 +8,8 @@
     "noEmit": true,
     "incremental": false,
     "declaration": false,
-    "rootDir": "."
+    "rootDir": "..",
+    "allowImportingTsExtensions": true
   },
   "include": ["*.mjs"]
 }
