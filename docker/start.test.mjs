@@ -50,6 +50,7 @@ async function startProject() {
     cwd: project,
     env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
     stdio: "ignore",
+    detached: true,
   });
   const started = Date.now();
   while (!existsSync(join(project, "dashboard.pid"))) {
@@ -57,6 +58,19 @@ async function startProject() {
     await delay(50);
   }
   return { script, project };
+}
+
+/**
+ * Kills the script and every process it left running.
+ *
+ * @param {import("node:child_process").ChildProcess} script A script started in its own group.
+ */
+function killGroup(script) {
+  try {
+    process.kill(-Number(script.pid), "SIGKILL");
+  } catch {
+    script.kill("SIGKILL");
+  }
 }
 
 /**
@@ -72,7 +86,7 @@ async function exitCode(script) {
     delay(DEADLINE_MS, "running", { signal: timeout.signal }),
   ]);
   timeout.abort();
-  script.kill("SIGKILL");
+  killGroup(script);
   return result;
 }
 
