@@ -18,7 +18,7 @@ corepack enable
 pnpm install
 ```
 
-Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`). The repo has no commit hook: run the lint and format rows yourself before you commit.
+Node 24 (`.nvmrc`) and the pnpm version in `packageManager` in `package.json`. The repo has no commit hook: run the lint and format rows yourself before you commit.
 
 ## What to run for your change
 
