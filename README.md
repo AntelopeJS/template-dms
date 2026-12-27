@@ -103,7 +103,7 @@ You connect your AI in the dashboard. While no login works, the **New mockup** p
 
 To skip that step in Docker, put `CLAUDE_CODE_OAUTH_TOKEN=<the output of claude setup-token>` in a `.env` file next to `compose.yaml`, then run `docker compose up`.
 
-The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
+The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. With Docker, `node_modules` lives in a Docker volume, so your machine has no launcher and these sessions do not reach the DMS tools. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
 
 <a href="https://github.com/AntelopeJS/dms"><img data-illustration src="./.github/readme/star-strip.svg" width="100%" alt="A star helps other developers find AntelopeJS DMS."></a>
 
