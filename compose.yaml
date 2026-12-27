@@ -1,5 +1,3 @@
-name: dms
-
 services:
   dms:
     build:
