@@ -20,4 +20,14 @@ done
 ./node_modules/.bin/ajs dms dev &
 frontend=$!
 trap 'kill "$backend" "$frontend" 2>/dev/null || true; wait; exit 0' INT TERM
-wait "$frontend"
+
+while kill -0 "$backend" 2>/dev/null && kill -0 "$frontend" 2>/dev/null; do
+  sleep 1
+done
+stopped=$frontend
+kill -0 "$backend" 2>/dev/null || stopped=$backend
+status=0
+wait "$stopped" || status=$?
+kill "$backend" "$frontend" 2>/dev/null || true
+wait
+exit "$status"

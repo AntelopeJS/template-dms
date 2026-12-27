@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
-import { chmod, mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -63,18 +63,33 @@ async function startProject() {
  * Waits for the script to end, and kills it when it does not.
  *
  * @param {import("node:child_process").ChildProcess} script The running script.
- * @returns {Promise<number | string>} Its exit code, or `"running"`.
+ * @returns {Promise<number | string | null>} Its exit code, or `"running"`.
  */
 async function exitCode(script) {
   const timeout = new AbortController();
   const result = await Promise.race([
-    once(script, "exit").then(([code]) => code),
+    once(script, "exit").then(() => script.exitCode),
     delay(DEADLINE_MS, "running", { signal: timeout.signal }),
   ]);
   timeout.abort();
   script.kill("SIGKILL");
   return result;
 }
+
+await test(
+  "a dead backend ends the container, not a dashboard that answers 502 for ever",
+  { skip },
+  async () => {
+    const { script, project } = await startProject();
+    const exited = exitCode(script);
+    process.kill(
+      Number(await readFile(join(project, "backend.pid"), "utf8")),
+      "SIGKILL",
+    );
+    assert.equal(await exited, 137);
+    assert.equal(existsSync(join(project, "dashboard.stopped")), true);
+  },
+);
 
 await test(
   "stopping the container waits for the backend to shut down, not kills it midway",
