@@ -7,7 +7,7 @@ description: How to check a change in template-dms, the DMS starter project, bef
 
 CI runs every check on every pull request, and the merge queue runs them again on the merged result. You check only what you changed.
 
-Its `test` script runs `pnpm run build`, then `docker/skills-sync.test.mjs`, which checks the skill sync wiring in `package.json` and `.claude/settings.json`. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
+Its `test` script runs `pnpm run build`, then every `docker/*.test.mjs`: among them, the module's start and mail settings, the upload expiry, the skill sync wiring and `docker/start.sh`. The app it starts comes from `@antelopejs/dms`, whose Playwright suites run in the `dms` repo's CI, not here. Do not launch the app to check a change.
 
 ## Setup
 
@@ -18,7 +18,7 @@ corepack enable
 pnpm install
 ```
 
-Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`). The repo has no commit hook: run the lint and format rows yourself before you commit.
+Node 24 (`.nvmrc`) and the pnpm version in `packageManager` in `package.json`. The repo has no commit hook: run the lint and format rows yourself before you commit.
 
 ## What to run for your change
 

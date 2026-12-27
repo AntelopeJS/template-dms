@@ -103,7 +103,7 @@ You connect your AI in the dashboard. While no login works, the **New mockup** p
 
 To skip that step in Docker, put `CLAUDE_CODE_OAUTH_TOKEN=<the output of claude setup-token>` in a `.env` file next to `compose.yaml`, then run `docker compose up`.
 
-The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
+The template ships `.mcp.json` and `.codex/config.toml`, the files the first start in development writes, so Claude Code and Codex sessions you open in the project reach the same DMS tools. They hold only a relative path to a launcher under `node_modules`, with no machine path and no secret. With Docker, `node_modules` lives in a Docker volume, so your machine has no launcher and these sessions do not reach the DMS tools. [MCP server](https://dms.antelopejs.com/docs/ai-and-claude-code/mcp-server) explains them.
 
 <a href="https://github.com/AntelopeJS/dms"><img data-illustration src="./.github/readme/star-strip.svg" width="100%" alt="A star helps other developers find AntelopeJS DMS."></a>
 
@@ -166,7 +166,7 @@ When the log prints `Local: http://localhost:3001/`, open the onboarding address
 
 ### Run on AntelopeJS Cloud
 
-AntelopeJS Cloud builds its own DMS development image for a development environment, and runs `frontend.Dockerfile` as the production app image. A repository with a `dev.Dockerfile` builds its development environment from that file instead. `local.Dockerfile` serves `docker compose` only. The production image builds the backend and the dashboard, then starts them with `ajs-dms start` on port 3001. Read its variables under "Run in production".
+AntelopeJS Cloud builds its own DMS development image for a development environment. For production, it builds the backend with its AntelopeJS recipe and the dashboard from `frontend.Dockerfile`. A repository with a `dev.Dockerfile` builds its development environment from that file instead. `local.Dockerfile` serves `docker compose` only. Read the production variables under "Run in production".
 
 `antelope.config.ts` reads these variables, which the development environment sets:
 
@@ -181,6 +181,11 @@ AntelopeJS Cloud builds its own DMS development image for a development environm
 
 ### Run in production
 
+A production deployment runs two processes, and the image `frontend.Dockerfile` builds holds both:
+
+- The dashboard is the image's default command, `ajs-dms start`, on port 3001.
+- The backend is `./node_modules/.bin/ajs project start`, on port 5010.
+
 In production, the backend refuses to start until you set these secrets, each to a long random value:
 
 - `JWT_SECRET` signs the dashboard's session tokens.
@@ -188,6 +193,15 @@ In production, the backend refuses to start until you set these secrets, each to
 - `DMS_HTML_RENDER_SECRET` signs the backend's calls to the dashboard's HTML renderer. The dashboard needs the same value.
 
 It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
+
+Set `DMS_SETUP_TOKEN` on the backend to a random value of at least 16 characters. It is the token in the setup address that creates the first administrator. In production the log never shows it, so without this variable you cannot create that account.
+
+The backend stores uploaded files on its own disk. Set `FILE_STORAGE_PATH` to a folder on a persistent disk that the `node` user can write to, or a new container starts without the files.
+
+The dashboard does not start without these two variables:
+
+- `DMS_API_BASE_URL`, the address where it reaches the backend.
+- `DMS_SESSION_SECRET`, at least 32 characters, which signs its sessions. Keep the same value across restarts.
 
 Give the dashboard `DMS_OAUTH_RELAY_SECRET`, even if you use no login provider. Without it, sign-in with GitHub or Google fails, and a user who changes their password or signs out their other sessions is signed out too. Compute it from the backend's `JWT_SECRET`, and again each time you change that secret:
 

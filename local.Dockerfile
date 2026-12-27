@@ -24,8 +24,9 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable \
   && mkdir -p /app/node_modules /app/.antelope \
   && chown -R node:node /app /home/node
+COPY package.json /tmp/pnpm-pin/
 USER node
-RUN corepack prepare pnpm@10.34.9 --activate
+RUN cd /tmp/pnpm-pin && corepack prepare --activate
 USER root
 ENV HOME=/home/node
 WORKDIR /app
