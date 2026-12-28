@@ -19,8 +19,21 @@ services:
       - antelope:/app/.antelope
       - home:/home/node
     depends_on:
+      folders:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
+
+  folders:
+    build:
+      context: .
+      dockerfile: local.Dockerfile
+    attach: false
+    entrypoint: ["sh", "-c"]
+    command:
+      - mkdir -p .antelope node_modules && chown "$$(stat -c %u:%g .)" .antelope node_modules
+    volumes:
+      - .:/app
 
   postgres:
     image: postgres:18
