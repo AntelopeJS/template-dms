@@ -49,7 +49,7 @@ None. No local check needs PostgreSQL or another service. `compose.yaml` starts 
 - `ci / checks`: `pnpm run checks` in full, with typecheck, lint, format, knip, the build as `test`, size, suppressions, `sync:check`, the lockfile and dependency checks, and the git identity check.
 - The docs check of `README.md`, in the same job.
 - `verdict`: fails when `ci` or `renovate-sync` failed. Both it and `ci / checks` gate the merge queue.
-- The nightly tier at 02:17 UTC, which adds the Windows legs and Stress.
+- The nightly tier at 02:17 UTC, which adds the Windows legs and Stress on Sundays only.
 
 ## Done
 
