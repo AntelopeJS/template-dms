@@ -192,7 +192,11 @@ In production, the backend refuses to start until you set these secrets, each to
 - `AUTH_JWT_SECRET` signs the tokens of the `auth-jwt` module. It needs at least 32 bytes, such as the output of `openssl rand -base64 48`.
 - `DMS_HTML_RENDER_SECRET` signs the backend's calls to the dashboard's HTML renderer. The dashboard needs the same value.
 
-It also needs `DMS_CLIENT_BASE_URL`, the dashboard's public origin, and `API_PUBLIC_BASE_URL`, the API's public origin.
+It also needs these three addresses:
+
+- `DATABASE_URL`, the PostgreSQL 16 or later that holds the DMS's own data, such as `postgres://me:secret@db.example.com:5432/dms`. Without it, the backend looks for one on `localhost:5432`.
+- `DMS_CLIENT_BASE_URL`, the dashboard's public origin.
+- `API_PUBLIC_BASE_URL`, the API's public origin.
 
 Set `DMS_SETUP_TOKEN` on the backend to a random value of at least 16 characters. It is the token in the setup address that creates the first administrator. In production the log never shows it, so without this variable you cannot create that account.
 
@@ -202,6 +206,8 @@ The dashboard does not start without these two variables:
 
 - `DMS_API_BASE_URL`, the address where it reaches the backend.
 - `DMS_SESSION_SECRET`, at least 32 characters, which signs its sessions. Keep the same value across restarts.
+
+Give the dashboard the backend's `DMS_CLIENT_BASE_URL` too. Without it, the e-mails leave out your project's logo.
 
 Give the dashboard `DMS_OAUTH_RELAY_SECRET`, even if you use no login provider. Without it, sign-in with GitHub or Google fails, and a user who changes their password or signs out their other sessions is signed out too. Compute it from the backend's `JWT_SECRET`, and again each time you change that secret:
 
