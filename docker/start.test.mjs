@@ -32,6 +32,12 @@ server.listen(0, () => {
 });
 `;
 
+/** Stands for a failing `agent-skills sync` that records whether the backend was ready. */
+const FAILING_SYNC = `#!/bin/sh
+[ -f backend.pid ] && touch synced-when-ready
+exit 1
+`;
+
 /**
  * Runs `start.sh` over a fake `ajs` and waits until both processes are up.
  *
@@ -44,6 +50,8 @@ async function startProject() {
   await mkdir(bin, { recursive: true });
   await writeFile(join(bin, "ajs"), FAKE_AJS);
   await writeFile(join(bin, "pnpm"), "#!/bin/sh\n");
+  await writeFile(join(bin, "agent-skills"), FAILING_SYNC);
+  await chmod(join(bin, "agent-skills"), 0o755);
   await chmod(join(bin, "ajs"), 0o755);
   await chmod(join(bin, "pnpm"), 0o755);
   const script = spawn("sh", [START_SCRIPT], {
@@ -114,5 +122,17 @@ await test(
     script.kill("SIGTERM");
     assert.equal(await exited, 0);
     assert.equal(existsSync(join(project, "backend.stopped")), true);
+  },
+);
+
+await test(
+  "skills sync once the backend is ready, and a failed sync still starts the dashboard",
+  { skip },
+  async () => {
+    const { script, project } = await startProject();
+    const exited = exitCode(script);
+    script.kill("SIGTERM");
+    assert.equal(await exited, 0);
+    assert.equal(existsSync(join(project, "synced-when-ready")), true);
   },
 );
