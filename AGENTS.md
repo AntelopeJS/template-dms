@@ -26,7 +26,7 @@ No tool checks these:
 ## DMS skills
 
 - The skills of the project's AntelopeJS packages sync on `pnpm install` (the `postinstall` script runs `agent-skills sync`) into `.claude/skills` and `.agents/skills`. `pnpm dev` syncs again once the modules are installed, which adds the skills of the other modules (from `.antelope/cache`). In a project created before this, run `/antelopejs:sync-skills` once.
-- With Docker, these skills are links into a Docker volume, so they are broken on your machine. Read one in the running container: `docker compose exec -T -u node dms cat .agents/skills/dms/SKILL.md`. Do not run `pnpm install` on your machine while the container runs, because that unmounts the volume from it.
+- With Docker, the skills of the modules in `.antelope/cache`, the `dms` skill among them, open on your machine after `docker compose exec -T -u node dms pnpm exec agent-skills sync`, run once the dashboard is up (a restart of `dms` syncs them too). The skills of the packages in `node_modules`, such as `core-*` and `dms-frontend`, are links into a Docker volume, so they are broken on your machine. Read one in the running container: `docker compose exec -T -u node dms cat .agents/skills/dms-frontend/SKILL.md`. Do not run `pnpm install` on your machine while the container runs, because that unmounts the volume from it.
 - Start with the `dms` skill, and follow `dms-best-practices` for every page.
 
 ## Frontend layer
