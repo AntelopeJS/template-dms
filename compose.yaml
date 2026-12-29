@@ -31,7 +31,7 @@ services:
     attach: false
     entrypoint: ["sh", "-c"]
     command:
-      - mkdir -p .antelope node_modules && chown "$$(stat -c %u:%g .)" .antelope node_modules
+      - mkdir -p .antelope node_modules/.cache/dms && cp docker/mcp-bridge.cjs node_modules/.cache/dms/ && chown "$$(stat -c %u:%g .)" .antelope node_modules node_modules/.cache node_modules/.cache/dms node_modules/.cache/dms/mcp-bridge.cjs
     volumes:
       - .:/app
 
