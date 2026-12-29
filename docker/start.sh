@@ -16,6 +16,8 @@ until [ -f .antelope/dev.json ] && backend_ready; do
   kill -0 "$backend" 2>/dev/null || exit 1
   sleep 1
 done
+# The postinstall sync runs before the modules are in .antelope/cache.
+./node_modules/.bin/agent-skills sync || echo "agent-skills sync failed: some skills are missing until dms restarts" >&2
 
 ./node_modules/.bin/ajs dms dev &
 frontend=$!
