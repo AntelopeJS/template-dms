@@ -42,7 +42,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms",
-        version: "~0.33.0",
+        version: "~0.34.0",
       },
       config: {
         apiBaseUrl: "${@api.API_PUBLIC_BASE_URL}",
@@ -64,7 +64,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-assistant",
-        version: "~0.12.0",
+        version: "~0.13.0",
       },
       config: {
         backendUrl: "${@api.API_LOCAL_BASE_URL}",
@@ -74,7 +74,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms-antelope-cloud",
-        version: "~0.8.0",
+        version: "~0.9.0",
       },
       config: {
         repositoryPath: __dirname,
@@ -85,7 +85,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/postgres",
-        version: ">=0.4.13 <0.5.0",
+        version: "<0.6.0",
       },
       config: {
         url: "postgres://postgres:postgres@localhost:5432/dms",
@@ -95,14 +95,14 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/event-store-database",
-        version: "~0.1.0",
+        version: "~0.2.0",
       },
     },
     "auth-jwt": {
       source: {
         type: "package",
         package: "@antelopejs/auth-jwt",
-        version: "~1.3.1",
+        version: "~1.4.0",
       },
       config: {
         secret: "dev",
@@ -112,7 +112,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/api",
-        version: "~1.10.0",
+        version: "~1.11.0",
       },
       config: {
         servers: [{ protocol: "http", port: 5010 }],
@@ -122,7 +122,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/file-storage-local",
-        version: ">=0.3.0 <0.4.0",
+        version: "<0.5.0",
       },
       config: {
         storagePath: ".antelope/file-storage",
@@ -135,7 +135,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/nodemailer",
-        version: "~0.1.0",
+        version: "~0.2.0",
       },
       config: {
         ethereal: "${@template-dms.MAIL_ETHEREAL}",
