@@ -30,10 +30,10 @@ Node 24 (`.nvmrc`) and the pnpm version in `packageManager` in `package.json`. T
 | An export, an entry point or a dependency in `package.json` | `pnpm run knip`. After a dependency change, `pnpm install` and commit `pnpm-lock.yaml`. Leave the lockfile and range checks to CI. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | `.claude/settings.json`, the `postinstall` script or `@antelopejs/agent-skills` in `package.json` | `pnpm install`, then `test -e .agents/skills/dms/SKILL.md && test -e .claude/skills/dms/SKILL.md`: the sync links the `dms` skill for Claude Code and Codex. `pnpm run test` checks the settings and the script. |
-| `compose.yaml` | `docker compose config -q`. It checks the file parses and resolves. No CI job builds the image or starts the stack. |
-| `local.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, then `docker compose up --build` until the `dms` log prints the setup wizard's address. No CI job builds or runs the images: say so in your pull request. |
+| `compose.yaml` | `docker compose config -q`. It checks the file parses and resolves. No PR CI job builds the image or starts the stack (`templates-fresh-clone.yml` in `AntelopeJS/.github` runs `docker compose up` daily after merge). |
+| `local.Dockerfile`, `frontend.Dockerfile` or a file under `docker/` | Lint and format, then `docker compose up --build` until the `dms` log prints the setup wizard's address. No PR CI job builds or runs the images (`templates-fresh-clone.yml` in `AntelopeJS/.github` builds `local.Dockerfile` daily after merge; `frontend.Dockerfile` is built nowhere): say so in your pull request. |
 | A file under `design/` | The "Any file" row. No local command or CI job compiles the design system. The `dms` package reads `design/` when the dashboard starts. Say so in your pull request. |
-| `README.md` | The "Any file" row. CI checks the docs (`docs-files` in `ci.yml`). |
+| `README.md` | The "Any file" row. `pnpm run ci:gates` runs the `docs` check in CI (`ci.yml` passes no `docs-files`). |
 | A file `antelopejs-sync --profile template` writes (`.github/workflows/ci.yml`, `oxlint.config.ts`, `oxfmt.config.ts`, `.gitattributes`, `guardrails.suppressions.json`, the AGENTS.md Guardrails block, the entries it owns in `package.json`) | Nothing by hand: the next sync reverts it. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. The repo stays on the template profile, so a project made from it gets no org hooks or internal skills: never switch it to the full profile. |
 
 Scope: lint and format take the files you changed. Typecheck, build and knip run on the whole project, which is small enough to run in a few seconds. No command here starts test workers.
@@ -44,12 +44,7 @@ None. No local check needs PostgreSQL or another service. `compose.yaml` starts 
 
 ## Left to CI
 
-`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Read its results on your pull request and rerun none of it locally, apart from the scoped command of a failing check to reproduce it:
-
-- `ci / checks`: `pnpm run checks` in full, with typecheck, lint, format, knip, the build as `test`, size, suppressions, `sync:check`, the lockfile and dependency checks, and the git identity check.
-- The docs check of `README.md`, in the same job.
-- `verdict`: fails when `ci` or `renovate-sync` failed. Both it and `ci / checks` gate the merge queue.
-- The nightly tier at 02:17 UTC, which adds the Windows legs and Stress on Sundays only.
+`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Read its results on your pull request and rerun none of it locally, apart from the scoped command of a failing check to reproduce it.
 
 ## Done
 

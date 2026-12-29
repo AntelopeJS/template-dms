@@ -1,11 +1,6 @@
 #!/usr/bin/env sh
 set -eu
 
-if [ -n "${DMS_CLIENT_BASE_URL:-}" ]; then
-  __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=$(node -p 'new URL(process.env.DMS_CLIENT_BASE_URL).hostname')
-  export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
-fi
-
 node_writes_app() {
   setpriv --reuid="$(id -u node)" --regid="$(id -g node)" --clear-groups \
     sh -c 'probe=$(mktemp -p /app .write-probe.XXXXXX) && rm -f "$probe"' 2>/dev/null

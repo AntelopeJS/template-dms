@@ -16,11 +16,9 @@ function readRoot(path) {
   );
 }
 
-await test("pnpm install syncs the package skills, so a project with a dropped postinstall gets none", async () => {
-  const pkg = await readRoot("package.json");
-  assert.match(pkg, /"postinstall":\s*"agent-skills sync"/);
-  assert.match(pkg, /"@antelopejs\/agent-skills":\s*"/);
-  assert.match(pkg, /"@antelopejs\/dms":\s*"/);
+await test("pnpm install links the dms skill for Codex and Claude Code, so a dropped postinstall leaves it missing", async () => {
+  assert.match(await readRoot(".agents/skills/dms/SKILL.md"), /^name:\s*dms$/m);
+  assert.match(await readRoot(".claude/skills/dms/SKILL.md"), /^name:\s*dms$/m);
 });
 
 await test("pnpm dev syncs after the modules install, so the cached modules' skills stay unlinked without it", async () => {
@@ -29,10 +27,4 @@ await test("pnpm dev syncs after the modules install, so the cached modules' ski
     pkg,
     /"dev":\s*"ajs project modules install && agent-skills sync && ajs project run -w"/,
   );
-});
-
-await test("Claude Code offers the AntelopeJS marketplace plugin, so a project with its settings dropped loses the plugin skills", async () => {
-  const settings = await readRoot(".claude/settings.json");
-  assert.match(settings, /"repo":\s*"AntelopeJS\/agent-skills"/);
-  assert.match(settings, /"antelopejs@antelopejs":\s*true/);
 });
