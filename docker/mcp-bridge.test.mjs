@@ -23,7 +23,6 @@ const skip =
   process.platform !== "linux" &&
   "the folders service runs in a Linux container";
 
-/** Stands for the `docker` command: prints where and how it was called, then its input. */
 const FAKE_DOCKER = `#!/usr/bin/env node
 console.log(process.cwd());
 console.log(process.argv.slice(2).join(" "));
@@ -31,13 +30,11 @@ process.stdin.pipe(process.stdout);
 `;
 
 /**
- * Runs a command to its end.
- *
- * @param {string} command The program.
- * @param {string[]} args Its arguments.
- * @param {string} cwd The folder it runs in.
- * @param {string} [input] What it reads on its standard input.
- * @returns {Promise<{ code: number | null, stdout: string, stderr: string }>} Its result.
+ * @param {string} command
+ * @param {string[]} args
+ * @param {string} cwd
+ * @param {string} [input]
+ * @returns {Promise<{ code: number | null, stdout: string, stderr: string }>}
  */
 async function run(command, args, cwd, input = "") {
   const env = { ...process.env, PATH: `${cwd}/bin:${process.env.PATH}` };
