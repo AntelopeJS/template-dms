@@ -221,7 +221,7 @@ If your platform has no such header, add `trustedProxies: 1` to `auth` in the `d
 
 Behind Cloudflare, set `DMS_COUNTRY_HEADER=CF-IPCountry` on the dashboard, so that a sign-in from a new country sends an alert. The dashboard passes the country on only if you also set `DMS_CLIENT_IP_HEADER` or `DMS_TRUSTED_PROXY_HOPS` there.
 
-Set `SMTP_HOST` to your SMTP server to send e-mail, and `SMTP_PORT` (587 by default), `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` where the server needs them. Without `SMTP_HOST`, every e-mail goes to a temporary [Ethereal](https://ethereal.email) test mailbox and reaches no recipient, as in development, and each production start warns about it. If you replace the `nodemailer` module with another provider, remove that warning from `src/index.ts`.
+Set `SMTP_HOST` to your SMTP server to send e-mail, and `SMTP_FROM` to the address the e-mails come from, since a message without a sender is refused. Add `SMTP_PORT` (587 by default), `SMTP_USER` and `SMTP_PASSWORD` where the server needs them. Without `SMTP_HOST`, every e-mail goes to a temporary [Ethereal](https://ethereal.email) test mailbox and reaches no recipient, as in development, and each production start warns about it. If you replace the `nodemailer` module with another provider, remove that warning from `src/index.ts`.
 
 `DMS_BOOTSTRAP_SECRET` maps to the backend's `frontend.bootstrapSecret`. A dashboard that runs apart from the backend, such as `frontend.Dockerfile` in production, sends it to fetch the backend's manifest, and the backend refuses the request without it. Give the dashboard and the backend the same value. Local development reads it from `.antelope/dms-dev.json`, so it needs no variable.
 

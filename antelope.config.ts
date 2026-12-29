@@ -85,7 +85,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/postgres",
-        version: "<0.6.0",
+        version: ">=0.5.0 <0.6.0",
       },
       config: {
         url: "postgres://postgres:postgres@localhost:5432/dms",
@@ -112,7 +112,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/api",
-        version: "~1.11.0",
+        version: "~1.11.1",
       },
       config: {
         servers: [{ protocol: "http", port: 5010 }],
@@ -122,7 +122,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/file-storage-local",
-        version: "<0.5.0",
+        version: ">=0.4.0 <0.5.0",
       },
       config: {
         storagePath: ".antelope/file-storage",
